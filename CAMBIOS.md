@@ -5,6 +5,12 @@ hora, código, qué cambió, qué señal mirar, resultado a 24 y 48 horas.
 Para volver atrás: `git revert <commit>` del código correspondiente, o
 promover el despliegue anterior en Vercel.
 
+## 2026-12-23 — Botones de arriba bajan a la oferta
+
+- El primer botón y el de la barra de abajo ya no van directo al pago: bajan a "Todo lo que recibes hoy".
+- La barra de abajo se esconde mientras se ve la oferta.
+- Se quitó la nota de los complementos (Kit y Banco) bajo el botón de la oferta.
+
 ## 2026-12-23 — Página principal combinada (orgánica + publicidad)
 
 - Diseño de la página de publicidad (titulares, secciones oscuras, fotos, 3 verdades, 7 sistemas, antes/después, bloque de oferta) con el contenido de la orgánica. Nuevo css/landing.css.

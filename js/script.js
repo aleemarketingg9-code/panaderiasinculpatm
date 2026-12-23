@@ -119,7 +119,8 @@ function renderPrice() {
 function setupCheckoutLinks() {
   const entrada = new URL(window.location.href).searchParams;
   const origen = getAttribution();
-  document.querySelectorAll('a.js-cta').forEach((a) => {
+  // Los enlaces que empiezan por # solo bajan a la oferta: no se tocan.
+  document.querySelectorAll('a.js-cta:not([href^="#"])').forEach((a) => {
     const url = new URL(CONFIG.CHECKOUT_URL);
     ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"].forEach((k) => {
       if (entrada.get(k)) url.searchParams.set(k, entrada.get(k));
@@ -198,7 +199,14 @@ function setupStickyBar() {
   const target = document.querySelector(".hero .js-cta");
   if (!bar || !target) return;
 
-  const actualizar = () => { bar.hidden = target.getBoundingClientRect().bottom > 0; };
+  // Tampoco se muestra mientras se está viendo la oferta, que ya tiene su botón.
+  const oferta = document.getElementById("comprar");
+  const actualizar = () => {
+    const caja = oferta.getBoundingClientRect();
+    const mitad = window.innerHeight / 2;
+    const enOferta = caja.top < mitad && caja.bottom > mitad;
+    bar.hidden = target.getBoundingClientRect().bottom > 0 || enOferta;
+  };
   window.addEventListener("scroll", actualizar, { passive: true });
   actualizar();
 }
@@ -223,7 +231,8 @@ function setupViewContentTracking() {
 
 /* ====================== CTA clicks ====================== */
 function setupCtaTracking() {
-  document.querySelectorAll(".js-cta").forEach((el) => {
+  // Bajar a la oferta no cuenta como "inició el pago".
+  document.querySelectorAll('.js-cta:not([href^="#"])').forEach((el) => {
     el.addEventListener("click", () => trackInitiateCheckout(el.dataset.cta || "cta"));
   });
 }
