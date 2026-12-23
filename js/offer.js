@@ -1,8 +1,13 @@
 /* ======================================================================
    Script compartido para las páginas de upsell y downsell.
-   Cada página define su propio OFFER_CONFIG antes de incluir este
-   archivo (ver upsell.html / downsell.html).
+   Cada página llama a initOfferPage() (ver upsell.html / downsell.html).
+
+   El botón de compra en 1 clic es el de Checkouts (checkoutbuilder.app):
+   los datos del cobro se configuran allá, en Configuraciones.
    ====================================================================== */
+
+const CHECKOUT_API = "https://checkoutbuilder.app";
+const CHECKOUT_ID = "chk_p94vdi3";
 
 function loadMetaPixel(pixelId) {
   if (!pixelId) return;
@@ -28,99 +33,125 @@ function loadClarity(clarityId) {
   /* eslint-enable */
 }
 
-let whopScriptLoaded = false;
-let whopScriptLoading = false;
-
-function loadWhopScript(onReady) {
-  if (whopScriptLoaded) { onReady(); return; }
-  if (whopScriptLoading) {
-    const check = setInterval(() => {
-      if (whopScriptLoaded) { clearInterval(check); onReady(); }
-    }, 50);
-    return;
+/* El checkout llega con un permiso (?fy=...) para cobrar la tarjeta ya
+   usada. Se guarda y se saca de la dirección antes de cargar el píxel y
+   Clarity, para no entregárselo a terceros. */
+function takePermission(oferta) {
+  const params = new URLSearchParams(window.location.search);
+  const key = "psc_fy_" + oferta;
+  const permiso = params.get("fy");
+  try {
+    if (!permiso) return sessionStorage.getItem(key);
+    sessionStorage.setItem(key, permiso);
+  } catch (e) {
+    return permiso;
   }
-  whopScriptLoading = true;
-  const script = document.createElement("script");
-  script.src = "https://cdn.whop.com/elements/amber/elements.js";
-  script.setAttribute("data-whop-elements", "");
-  script.onload = () => {
-    whopScriptLoaded = true;
-    onReady();
+  params.delete("fy");
+  const resto = params.toString();
+  window.history.replaceState(null, "", window.location.pathname + (resto ? "?" + resto : ""));
+  return permiso;
+}
+
+function setupOneClick(oferta) {
+  const boton = document.getElementById("wc-1click");
+  if (!boton) return;
+  const precio = document.getElementById("wc-1click-precio");
+  const estado = document.getElementById("wc-1click-estado");
+  const seguir = document.getElementById("wc-1click-seguir");
+  const rechazos = document.querySelectorAll("[data-wc-rechazar]");
+  const repetidos = document.querySelectorAll("[data-wc-repetir]");
+  const permiso = takePermission(oferta);
+  const destino = (accion) =>
+    CHECKOUT_API + "/api/upsell/" + accion + "?c=" + CHECKOUT_ID + "&o=" + oferta +
+    (permiso ? "&fy=" + encodeURIComponent(permiso) : "");
+
+  boton.href = destino("go");
+  rechazos.forEach((a) => { a.href = destino("skip"); });
+
+  const post = (ruta, cuerpo) =>
+    fetch(CHECKOUT_API + ruta, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(cuerpo),
+    }).then((r) => r.json());
+
+  const decir = (texto) => {
+    if (!estado) return;
+    estado.textContent = texto;
+    estado.hidden = false;
   };
-  document.head.appendChild(script);
-}
 
-function mountWhopCheckout(containerId, planId) {
-  const container = document.getElementById(containerId);
-  if (!container) return;
-  if (!planId) {
-    container.innerHTML =
-      '<p class="whop-embed-placeholder">Estamos conectando el pago. Mientras tanto este botón no completa la compra — avisa a Alejandra si lo ves en producción.</p>';
-    return;
-  }
-  container.innerHTML = "";
-  const mountPoint = document.createElement("div");
-  mountPoint.id = containerId + "-mount";
-  container.appendChild(mountPoint);
-  loadWhopScript(() => {
-    const checkout = window.WhopElements().checkout.create({ plan: planId });
-    checkout.create("checkout").mount("#" + mountPoint.id);
+  const quitarBotones = () => {
+    boton.hidden = true;
+    repetidos.forEach((a) => { a.hidden = true; });
+  };
+
+  // Ya comprado: se quitan la oferta y el "no gracias" y queda cómo seguir.
+  const terminar = (texto) => {
+    quitarBotones();
+    document.querySelectorAll(".offer-decline").forEach((p) => { p.hidden = true; });
+    decir(texto);
+    if (seguir) seguir.hidden = false;
+  };
+
+  repetidos.forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      boton.scrollIntoView({ block: "center" });
+      if (!boton.hidden) boton.click();
+    });
   });
-}
 
-/* ====================== Cronómetro real por sesión ======================
-   No es un timer genérico que se reinicia para cualquier visitante: la
-   fecha límite se fija la primera vez que ESTA persona ve esta pantalla
-   (se guarda en sessionStorage) y no se mueve aunque recargue la página.
-   Si cierra la pestaña y vuelve a entrar más tarde, cuenta como una
-   sesión nueva — igual que "esta oferta, en esta visita".
-   ========================================================================= */
-function setupCountdown(config) {
-  const minEl = document.getElementById(config.minutesId);
-  const secEl = document.getElementById(config.secondsId);
-  const wrapEl = document.getElementById(config.wrapId);
-  if (!minEl || !secEl) return;
-
-  const storageKey = "psc_offer_deadline_" + config.key;
-  let deadline = parseInt(sessionStorage.getItem(storageKey) || "0", 10);
-  if (!deadline) {
-    deadline = Date.now() + config.minutes * 60 * 1000;
-    sessionStorage.setItem(storageKey, String(deadline));
+  function unClic() {
+    let cobrando = false;
+    boton.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (cobrando) return; // nunca cobrar dos veces
+      cobrando = true;
+      const largo = boton.href;
+      boton.setAttribute("aria-disabled", "true");
+      boton.textContent = "Procesando…";
+      post("/api/upsell/charge", { grant: permiso, offer: oferta })
+        .then((d) => {
+          if (d.charged) {
+            terminar(d.pending
+              ? "Tu pago se está procesando. Te avisamos por correo."
+              : "¡Listo! Ya lo tienes.");
+            return;
+          }
+          // Sin tarjeta guardada (PSE, Nequi…) o rechazo: checkout normal.
+          window.location.assign(d.url || largo);
+        })
+        .catch(() => window.location.assign(largo));
+    });
   }
 
-  function render() {
-    const remaining = Math.max(0, deadline - Date.now());
-    const totalSeconds = Math.floor(remaining / 1000);
-    const m = Math.floor(totalSeconds / 60);
-    const s = totalSeconds % 60;
-    minEl.textContent = String(m).padStart(2, "0");
-    secEl.textContent = String(s).padStart(2, "0");
-    if (remaining <= 0) {
-      clearInterval(timer);
-      if (wrapEl) wrapEl.classList.add("countdown-ended");
-    }
-  }
-
-  render();
-  const timer = setInterval(render, 1000);
-}
-
-function trackInitiateCheckout(source) {
-  if (window.fbq) window.fbq("track", "InitiateCheckout", { content_name: source });
+  // Si esta consulta falla, el botón sigue funcionando como enlace al checkout.
+  post("/api/upsell/eligible", { grant: permiso, offer: oferta, checkoutId: CHECKOUT_ID })
+    .then((d) => {
+      if (d.available === false) { quitarBotones(); return; }
+      if (d.charged) { terminar("Ya tienes esta oferta."); return; }
+      if (precio && typeof d.priceUsd === "number") {
+        precio.textContent = " — $" + d.priceUsd.toFixed(2);
+      }
+      if (d.eligible) unClic();
+    })
+    .catch(() => {});
 }
 
 function setupCtaTracking() {
   document.querySelectorAll(".js-cta").forEach((el) => {
-    el.addEventListener("click", () => trackInitiateCheckout(el.dataset.cta || "cta"));
+    el.addEventListener("click", () => {
+      if (window.fbq) window.fbq("track", "InitiateCheckout", { content_name: el.dataset.cta || "cta" });
+    });
   });
 }
 
 function initOfferPage(config) {
   document.addEventListener("DOMContentLoaded", () => {
+    setupOneClick(config.oferta);
     loadMetaPixel(config.metaPixelId);
     loadClarity(config.clarityId);
-    mountWhopCheckout(config.checkoutContainerId, config.whopPlanId);
-    if (config.countdown) setupCountdown(config.countdown);
     setupCtaTracking();
   });
 }

@@ -8,10 +8,11 @@
 <meta name="description" content="Libro digital Panadería Sin Culpa™: el Método Antifallas™ para hacer pan, masas y postres sin gluten y sin azúcar refinada. +180 recetas, acceso inmediato, pago único de $15 USD.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/landing.css">
 </head>
-<body>
+<body class="landing">
 
 <a class="skip-link" href="#main">Saltar al contenido</a>
 
@@ -37,20 +38,13 @@
 
 <main id="main">
 
-  <!-- B. PRIMERA PANTALLA -->
+  <!-- PRIMERA PANTALLA -->
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-text-top">
         <p class="eyebrow">EL LIBRO COMPLETO · Panadería Sin Culpa™</p>
-        <h1>Vuelve a comer pan y postres sin culpa, sin miedo y sin renunciar al sabor</h1>
-        <p class="hero-sub">Sin gluten y sin azúcar refinada, con el Método Antifallas™ para que tus recetas salgan bien.</p>
-        <p class="hero-line">+180 recetas de panes, tortas, postres y snacks, con ingredientes fáciles de conseguir.</p>
-        <ul class="tag-row" aria-label="Tipos de recetas incluidas">
-          <li>Panes</li>
-          <li>Tortas</li>
-          <li>Postres</li>
-          <li>Snacks</li>
-        </ul>
+        <h1>Vuelve a comer pan y postres <em>sin culpa, sin miedo</em> y sin renunciar al sabor</h1>
+        <p class="hero-sub">El Método <strong>Antifallas™</strong> para hacer pan, masas y postres sin gluten y sin azúcar refinada, <strong>con sabor real</strong>, para que tus recetas salgan bien.</p>
       </div>
 
       <div class="hero-media">
@@ -63,14 +57,12 @@
           <span class="price" id="priceDisplay">$15 USD</span>
           <span class="price-note">Pago único</span>
         </div>
-
-        <a href="#comprar" class="btn btn-primary btn-large js-cta" data-cta="hero">Quiero el libro</a>
-        <p class="micro-note micro-note--delivery">Al pagar, entras a tu área de miembros y lo lees o descargas desde tu celular. Un solo pago, sin suscripción.</p>
-
-        <ul class="trust-strip">
-          <li>✓ Libro digital en PDF</li>
-          <li>✓ Pago único, sin suscripciones</li>
-          <li>✓ Garantía de 7 días</li>
+        <a href="https://checkoutbuilder.app/c/chk_p94vdi3" class="btn btn-primary btn-large js-cta " data-cta="hero">👉 Quiero mi recetario ahora</a>
+        <ul class="hero-checks">
+          <li>+180 recetas de panes, tortas, postres y snacks</li>
+          <li>Método Antifallas™ paso a paso</li>
+          <li>Lo abres en tu celular, tablet o computador</li>
+          <li>Garantía de 7 días</li>
         </ul>
       </div>
     </div>
@@ -79,17 +71,15 @@
   <!-- Barra fija móvil -->
   <div class="sticky-bar" id="stickyBar" hidden>
     <span class="sticky-price" id="stickyPriceDisplay">$15 USD</span>
-    <a href="#comprar" class="btn btn-primary js-cta" data-cta="sticky-bar">Quiero el libro</a>
+    <a href="https://checkoutbuilder.app/c/chk_p94vdi3" class="btn btn-primary js-cta" data-cta="sticky-bar">Quiero el libro</a>
   </div>
 
-  <!-- ¿TE SUENA FAMILIAR? -->
-  <!-- ES PARA TI SI / NO ES PARA TI SI -->
-  <section class="section" id="fit-check" aria-labelledby="fit-check-title">
+  <section class="section section-tan" id="fit-check" aria-labelledby="fit-check-title">
     <div class="wrap">
       <h2 id="fit-check-title">¿Esto es para ti?</h2>
       <div class="fit-grid">
         <div class="fit-card fit-card--yes">
-          <h3>Es para ti si…</h3>
+          <h3>✅ Esto es para ti si…</h3>
           <ul>
             <li>Cocinas pensando en diabetes, prediabetes, celiaquía o sensibilidad al gluten</li>
             <li>Quieres comer pan y postres sin sentirte mal después</li>
@@ -98,7 +88,7 @@
           </ul>
         </div>
         <div class="fit-card fit-card--no">
-          <h3>No es para ti si…</h3>
+          <h3>❌ Esto no es para ti si…</h3>
           <ul>
             <li>Buscas recetas con harina de trigo o azúcar refinada</li>
             <li>No estás dispuesta a practicar aunque sea una vez</li>
@@ -109,210 +99,180 @@
     </div>
   </section>
 
-  <section class="section section-sand" id="familiar" aria-labelledby="familiar-title">
+  <!-- ¿TE IDENTIFICAS? -->
+  <section class="section section-dark" id="familiar" aria-labelledby="familiar-title">
     <div class="wrap">
-      <h2 id="familiar-title">¿Te suena familiar?</h2>
-      <ul class="familiar-list">
-        <li>Te sientes excluida en tu propia mesa.</li>
-        <li>Te toca decir "yo no puedo".</li>
-        <li>Cocinar dos versiones: una para ti, otra para ellos.</li>
-        <li>Probaste recetas "saludables" y todas fallaron. Horas perdidas, ingredientes carísimos en la basura.</li>
-        <li>El pan "sin gluten" del supermercado cuesta el doble, se desmorona y nadie en casa lo quiere.</li>
-      </ul>
-      <p class="familiar-closing">En la mesa de Olivia cabemos todos. Una sola comida para toda la familia, sin cocinar doble.</p>
+      <h2 id="familiar-title">¿Te identificas?</h2>
+      <p class="lede">Si comer pan se volvió una fuente de culpa, esto es para ti. Cada intento fallido, cada cena en familia incómoda. No estás sola.</p>
+      <div class="pain-grid">
+        <article class="pain-card">
+          <h3>Te sientes excluida en tu propia mesa</h3>
+          <p>Mientras tu familia disfruta el pan recién horneado, tú comes algo distinto. En cumpleaños, navidades o el desayuno del domingo te toca decir “yo no puedo”.</p>
+        </article>
+        <article class="pain-card">
+          <h3>Cada bocado te genera dudas</h3>
+          <p>Vives midiendo cada cosa que comes, con miedo a que te caiga mal. Comer dejó de ser un placer y se volvió un cálculo constante.</p>
+        </article>
+        <article class="pain-card">
+          <h3>Probaste recetas “saludables” y todas fallaron</h3>
+          <p>Pan que sale como ladrillo. Postres secos. Sabor a cartón. Horas perdidas e ingredientes carísimos en la basura. No eres mala cocinera: las recetas estaban mal diseñadas.</p>
+        </article>
+        <article class="pain-card">
+          <h3>Gastas fortunas en productos que no saben a nada</h3>
+          <p>El pan “sin gluten” del supermercado cuesta el doble, se desmorona y nadie en casa lo quiere.</p>
+        </article>
+      </div>
+      <p class="pull-quote">“El problema no eres tú.<br>Son las recetas que has estado usando.”</p>
     </div>
   </section>
 
-  <!-- D. POR QUÉ ESTAS RECETAS SÍ SALEN -->
-  <section class="section" id="metodo" aria-labelledby="metodo-title">
+  <!-- 3 VERDADES -->
+  <section class="section section-sand" id="metodo" aria-labelledby="metodo-title">
     <div class="wrap">
-      <h2 id="metodo-title">No es solo un libro de recetas. Es un método.</h2>
-      <p class="lede">La mayoría de las recetas saludables fallan porque no explican la proporción ni la hidratación, y por eso salen secas o duras. El Método Antifallas™ enseña a corregirlo.</p>
-      <p class="lede method-count">Un método de 7 módulos, con más de 180 recetas para aplicarlo.</p>
-
-      <div class="compare-row">
-        <figure class="compare-card">
-          <img src="images/pan-malo.webp" alt="Pan seco y denso, resultado típico de una receta que falla" width="700" height="523" loading="lazy">
-          <figcaption>Receta que falla</figcaption>
-        </figure>
-        <figure class="compare-card compare-card--good">
-          <img src="images/pan-bueno.webp" alt="Pan esponjoso y con buena miga, resultado del Método Antifallas™" width="700" height="523" loading="lazy">
-          <figcaption>Con el método</figcaption>
-        </figure>
+      <p class="kicker">Lo que nadie te ha contado</p>
+      <h2 id="metodo-title">3 verdades sobre la panadería saludable <em>que cambian todo</em></h2>
+      <p class="lede">Hay una razón por la que tus recetas fallan que quizá nadie te ha dicho. No es el horno. No eres tú. Eso es justo lo que resuelve el Método Antifallas™.</p>
+      <div class="secrets">
+        <article class="secret">
+          <div class="secret-body">
+            <span class="secret-num">01</span>
+            <h3>El problema no es el azúcar ni el gluten. Es la <em>proporción</em>.</h3>
+            <p class="method method-old"><span>✕ El método viejo</span>Reemplazar la harina de trigo por harina de almendra uno a uno: el pan queda plano, aceitoso y sin estructura.</p>
+            <p class="method method-new"><span>✓ Con el Método Antifallas™</span><strong>Ingredientes Inteligentes™</strong> te da las proporciones de cada receta, sin adivinar ni desperdiciar.</p>
+          </div>
+        </article>
+        <article class="secret">
+          <div class="secret-body">
+            <span class="secret-num">02</span>
+            <h3>La miga esponjosa no depende solo del gluten. Depende de la <em>hidratación</em>.</h3>
+            <p class="method method-old"><span>✕ El método viejo</span>Seguir recetas que dicen “mezclar todo” sin explicar por qué la masa queda seca o se desarma.</p>
+            <p class="method method-new"><span>✓ Con el Método Antifallas™</span><strong>Textura Real™</strong> te enseña la técnica para lograr una miga esponjosa y húmeda.</p>
+          </div>
+        </article>
+        <article class="secret">
+          <div class="secret-body">
+            <span class="secret-num">03</span>
+            <h3>Tu familia puede comer lo mismo que tú, <em>sin notarlo</em>.</h3>
+            <p class="method method-old"><span>✕ El método viejo</span>Cocinar dos versiones, una para ti y otra para ellos, y terminar agotada.</p>
+            <p class="method method-new"><span>✓ Con el Método Antifallas™</span><strong>Libertad Alimentaria™</strong> te ayuda a preparar una sola comida para toda la mesa.</p>
+          </div>
+        </article>
       </div>
-
-      <h3 class="truths-title">3 verdades que cambian todo</h3>
-      <ul class="truth-cards">
-        <li class="truth-card">
-          <h3><span class="truths-num">1</span> El problema no es el azúcar ni el gluten. Es la proporción.</h3>
-          <p class="truth-old"><strong>✕ El método viejo</strong> Cambiar la harina de trigo por harina de almendra uno a uno: el pan queda plano, aceitoso y sin estructura.</p>
-          <p class="truth-new"><strong>✓ Con el Método Antifallas™</strong> Ingredientes Inteligentes™ te da las proporciones de cada receta, sin adivinar ni desperdiciar.</p>
-        </li>
-        <li class="truth-card">
-          <h3><span class="truths-num">2</span> La miga esponjosa no depende solo del gluten. Depende de la hidratación.</h3>
-          <p class="truth-old"><strong>✕ El método viejo</strong> Seguir recetas que dicen “mezclar todo” sin explicar por qué la masa queda seca o se desarma.</p>
-          <p class="truth-new"><strong>✓ Con el Método Antifallas™</strong> Textura Real™ te enseña la técnica para lograr una miga esponjosa y húmeda.</p>
-        </li>
-        <li class="truth-card">
-          <h3><span class="truths-num">3</span> Tu familia puede comer lo mismo que tú.</h3>
-          <p class="truth-old"><strong>✕ El método viejo</strong> Cocinar dos versiones, una para ti y otra para ellos, y terminar agotada.</p>
-          <p class="truth-new"><strong>✓ Con el Método Antifallas™</strong> Libertad Alimentaria™ te ayuda a preparar una sola comida para toda la mesa.</p>
-        </li>
-      </ul>
     </div>
   </section>
 
   <!-- ANTES Y DESPUÉS -->
-  <section class="section section-sand" id="antes-despues" aria-labelledby="antes-despues-title">
+  <section class="section" id="antes-despues" aria-labelledby="antes-despues-title">
     <div class="wrap">
-      <h2 id="antes-despues-title">Antes y después</h2>
-      <ul class="before-after">
-        <li>
-          <span class="ba-before">Comer con miedo y culpa</span>
-          <span class="ba-after">Disfrutar cada bocado con tranquilidad</span>
-        </li>
-        <li>
-          <span class="ba-before">Cocinar dos versiones</span>
-          <span class="ba-after">Una sola comida para toda la familia</span>
-        </li>
-        <li>
-          <span class="ba-before">Recetas que fallan en el horno</span>
-          <span class="ba-after">Un método que explica proporción e hidratación</span>
-        </li>
-        <li>
-          <span class="ba-before">Sentirte "la rara" en las reuniones</span>
-          <span class="ba-after">Volver a sentarte a la mesa con los demás</span>
-        </li>
-        <li>
-          <span class="ba-before">Gastar en productos sin sabor</span>
-          <span class="ba-after">Hornear en casa con ingredientes fáciles de conseguir</span>
-        </li>
-      </ul>
+      <h2 id="antes-despues-title">De la frustración al <em>placer de hornear</em></h2>
+      <p class="lede">Panadería Sin Culpa™ no es otro recetario más: es un método.</p>
+      <div class="ba-grid">
+        <div class="ba-col ba-col--before">
+          <img src="images/pan-malo.webp" alt="Pan seco y desmoronado, resultado típico de una receta que falla" width="700" height="523" loading="lazy">
+          <p class="ba-label">Antes</p>
+          <ul>
+            <li>Comer con miedo y culpa</li>
+            <li>Cocinar dos versiones</li>
+            <li>Recetas que fallan en el horno</li>
+            <li>Sentirte “la rara” en las reuniones</li>
+            <li>Gastar en productos sin sabor</li>
+          </ul>
+        </div>
+        <div class="ba-col ba-col--after">
+          <img src="images/pan-bueno.webp" alt="Pan esponjoso con buena miga, resultado del Método Antifallas™" width="700" height="523" loading="lazy">
+          <p class="ba-label">Después</p>
+          <ul>
+            <li>Disfrutar cada bocado con tranquilidad</li>
+            <li>Una sola comida para toda la familia</li>
+            <li>Un método que explica proporción e hidratación</li>
+            <li>Volver a sentarte a la mesa con los demás</li>
+            <li>Hornear en casa con ingredientes fáciles de conseguir</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- LO QUE TRAE EL LIBRO -->
-  <section class="section" id="modulos" aria-labelledby="modulos-title">
+  <!-- LO QUE RECIBES: 7 SISTEMAS -->
+  <section class="section section-sand" id="modulos" aria-labelledby="modulos-title">
     <div class="wrap">
-      <h2 id="modulos-title">Lo que trae el libro.</h2>
-      <div class="accordion">
-        <details class="accordion-item" open>
-          <summary>
-            <img src="images/modulo-bienvenida.webp" alt="" width="56" height="56" loading="lazy">
-            <span>Bienvenida</span>
-          </summary>
-          <p>Cómo usar el libro y en qué orden.</p>
-        </details>
-        <details class="accordion-item">
-          <summary>
-            <img src="images/modulo-por-que-fallan.webp" alt="" width="56" height="56" loading="lazy">
-            <span>Por qué fallan tus recetas</span>
-          </summary>
-          <p>Los errores comunes y por qué no es tu culpa.</p>
-        </details>
-        <details class="accordion-item">
-          <summary>
-            <img src="images/modulo-antifallas.webp" alt="" width="56" height="56" loading="lazy">
-            <span>Antifallas™</span>
-          </summary>
-          <p>Los pilares para hacer cualquier receta con más seguridad.</p>
-        </details>
-        <details class="accordion-item">
-          <summary>
-            <img src="images/modulo-textura-real.webp" alt="" width="56" height="56" loading="lazy">
-            <span>Textura Real™</span>
-          </summary>
-          <p>La técnica para lograr miga esponjosa y húmeda.</p>
-        </details>
-        <details class="accordion-item">
-          <summary>
-            <img src="images/modulo-ingredientes.webp" alt="" width="56" height="56" loading="lazy">
-            <span>Ingredientes Inteligentes™</span>
-          </summary>
-          <p>Qué harinas y endulzantes usar, en qué proporción, y qué se puede cambiar.</p>
-        </details>
-        <details class="accordion-item">
-          <summary>
-            <img src="images/modulo-cocina-rapida.webp" alt="" width="56" height="56" loading="lazy">
-            <span>Cocina Rápida™</span>
-          </summary>
-          <p>Recetas en 20 a 40 minutos para días ocupados.</p>
-        </details>
-        <details class="accordion-item">
-          <summary>
-            <img src="images/modulo-libertad.webp" alt="" width="56" height="56" loading="lazy">
-            <span>Libertad Alimentaria™</span>
-          </summary>
-          <p>Para que toda tu familia coma lo mismo, sin sentirse excluida.</p>
-        </details>
+      <p class="kicker">Tu transformación empieza aquí</p>
+      <h2 id="modulos-title">Lo que recibes: <em>7 sistemas</em> dentro del método</h2>
+      <p class="lede">No es una lista de recetas sueltas: es un método organizado, con más de 180 recetas para aplicarlo.</p>
+      <div class="systems">
+        <article class="system-card">
+          <img src="images/sistema-1.webp" alt="Bienvenida a Panadería Sin Culpa™" width="640" height="640" loading="lazy">
+          <div class="system-body">
+            <p class="system-num">01</p>
+            <h3>Bienvenida a Panadería Sin Culpa™</h3>
+            <p class="system-sub">Tu viaje hacia el sabor y el bienestar</p>
+            <p>Cómo usar el libro y en qué orden, para que tengas resultados desde el principio.</p>
+          </div>
+        </article>
+        <article class="system-card">
+          <img src="images/sistema-2.webp" alt="Por qué fallan tus recetas “saludables”" width="640" height="640" loading="lazy">
+          <div class="system-body">
+            <p class="system-num">02</p>
+            <h3>Por qué fallan tus recetas “saludables”</h3>
+            <p class="system-sub">La verdad detrás de la frustración</p>
+            <p>Los errores comunes y por qué no era tu culpa que todo quedara mal.</p>
+          </div>
+        </article>
+        <article class="system-card system-card--key">
+          <img src="images/sistema-3.webp" alt="Sistema Antifallas™" width="640" height="640" loading="lazy">
+          <div class="system-body">
+            <p class="system-num">03 <span class="system-tag">Sistema clave</span></p>
+            <h3>Sistema Antifallas™</h3>
+            <p class="system-sub">Tu garantía de éxito</p>
+            <p>Los pilares para hacer cualquier receta con más seguridad. El corazón del método.</p>
+          </div>
+        </article>
+        <article class="system-card system-card--key">
+          <img src="images/sistema-4.webp" alt="Sistema Textura Real™" width="640" height="640" loading="lazy">
+          <div class="system-body">
+            <p class="system-num">04 <span class="system-tag">Sistema clave</span></p>
+            <h3>Sistema Textura Real™</h3>
+            <p class="system-sub">Rescata la esponjosidad perdida</p>
+            <p>La técnica para lograr una miga esponjosa y húmeda, sin panes secos ni densos.</p>
+          </div>
+        </article>
+        <article class="system-card system-card--key">
+          <img src="images/sistema-5.webp" alt="Sistema Ingredientes Inteligentes™" width="640" height="640" loading="lazy">
+          <div class="system-body">
+            <p class="system-num">05 <span class="system-tag">Sistema clave</span></p>
+            <h3>Sistema Ingredientes Inteligentes™</h3>
+            <p class="system-sub">Tu despensa sin culpa ni miedo</p>
+            <p>Qué harinas y endulzantes usar, en qué proporción, y qué se puede cambiar.</p>
+          </div>
+        </article>
+        <article class="system-card">
+          <img src="images/sistema-6.webp" alt="Sistema Cocina Rápida™" width="640" height="640" loading="lazy">
+          <div class="system-body">
+            <p class="system-num">06</p>
+            <h3>Sistema Cocina Rápida™</h3>
+            <p class="system-sub">Del horno a la mesa en minutos</p>
+            <p>Recetas en 20 a 40 minutos para días ocupados.</p>
+          </div>
+        </article>
+        <article class="system-card">
+          <img src="images/sistema-7.webp" alt="Sistema Libertad Alimentaria™" width="640" height="640" loading="lazy">
+          <div class="system-body">
+            <p class="system-num">07</p>
+            <h3>Sistema Libertad Alimentaria™</h3>
+            <p class="system-sub">Tu familia disfrutando contigo</p>
+            <p>Para que toda tu familia coma lo mismo, sin que nadie se sienta excluido.</p>
+          </div>
+        </article>
       </div>
       <p class="fine-print">Si nunca has horneado: el libro explica cada paso y te enseña a corregir errores comunes.</p>
+      <a href="https://checkoutbuilder.app/c/chk_p94vdi3" class="btn btn-primary btn-large js-cta repeat-cta" data-cta="sistemas">👉 Sí, quiero esta transformación</a>
     </div>
   </section>
 
-  <!-- F. CAJA DE FORMATO -->
-  <section class="section format-box-wrap">
+  <section class="section" id="dentro" aria-labelledby="dentro-title">
     <div class="wrap">
-      <div class="format-box">
-        <p>Libro digital en PDF, en español · Pago único · Acceso inmediato después del pago. Las portadas son ilustraciones: no se envía nada físico.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- G. INCLUYE DE REGALO -->
-  <section class="section section-sand" id="bonos" aria-labelledby="bonos-title">
-    <div class="wrap">
-      <h2 id="bonos-title">Y si te unes hoy, recibes estos bonos exclusivos</h2>
-      <p class="bonos-subtitle">Diseñados para acelerar tus resultados desde la primera semana.</p>
-      <div class="bonus-grid">
-        <div class="bonus-card bonus-card--top">
-          <span class="bonus-top-tag">★ El más pedido</span>
-          <img src="images/bono-2.webp" alt="Portada del bono Menú 7 Días Listo" width="500" height="500" loading="lazy">
-          <p class="bonus-price"><span class="bonus-price-strike">$9 USD</span> <span class="bonus-price-free">HOY GRATIS</span></p>
-          <h3>Menú 7 Días Listo</h3>
-          <p>El menú de toda la semana, ya armado: desayuno, almuerzo, merienda y cena, sin tener que pensarlo cada día.</p>
-        </div>
-        <div class="bonus-card bonus-card--top">
-          <span class="bonus-top-tag">★ El más pedido</span>
-          <img src="images/bono-5.webp" alt="Portada del bono Lista Inteligente de Compras" width="500" height="500" loading="lazy">
-          <p class="bonus-price"><span class="bonus-price-strike">$11 USD</span> <span class="bonus-price-free">HOY GRATIS</span></p>
-          <h3>Lista Inteligente de Compras</h3>
-          <p>Qué comprar y dónde conseguirlo en Latinoamérica, con alternativas si no encuentras algo.</p>
-        </div>
-        <div class="bonus-card">
-          <img src="images/bono-1.webp" alt="Portada del bono Postres Sin Culpa PRO™" width="500" height="500" loading="lazy">
-          <p class="bonus-price"><span class="bonus-price-strike">$12 USD</span> <span class="bonus-price-free">HOY GRATIS</span></p>
-          <h3>Postres Sin Culpa PRO™</h3>
-          <p>Recetas dulces sin gluten y sin azúcar refinada.</p>
-        </div>
-        <div class="bonus-card">
-          <img src="images/bono-3.webp" alt="Portada del bono Guía Anti-Inflamación" width="500" height="500" loading="lazy">
-          <p class="bonus-price"><span class="bonus-price-strike">$10 USD</span> <span class="bonus-price-free">HOY GRATIS</span></p>
-          <h3>Guía Anti-Inflamación</h3>
-          <p>Ingredientes y combinaciones para cocinar más ligero.</p>
-        </div>
-        <div class="bonus-card">
-          <img src="images/bono-4.webp" alt="Portada del bono Recetas Express" width="500" height="500" loading="lazy">
-          <p class="bonus-price"><span class="bonus-price-strike">$8 USD</span> <span class="bonus-price-free">HOY GRATIS</span></p>
-          <h3>Recetas Express</h3>
-          <p>Panes, postres y masas en pocos minutos.</p>
-        </div>
-        <div class="bonus-card">
-          <img src="images/bono-6.webp" alt="Bono sorpresa" width="500" height="500" loading="lazy">
-          <p class="bonus-price"><span class="bonus-price-strike">$10 USD</span> <span class="bonus-price-free">HOY GRATIS</span></p>
-          <h3>Bono sorpresa</h3>
-          <p>Lo descubres al acceder.</p>
-        </div>
-      </div>
-      <p class="bonus-footer">Los bonos suman <span class="bonus-footer-value">$60 USD</span> por separado. Con el libro, los recibes sin costo extra.</p>
-      <a href="https://checkoutbuilder.app/c/chk_p94vdi3" class="btn btn-primary btn-large js-cta repeat-cta" data-cta="bonos">Quiero el libro y los bonos</a>
-    </div>
-  </section>
-
-  <!-- C. LAS RECETAS POR DENTRO -->
-  <section class="section section-sand" id="dentro" aria-labelledby="dentro-title">
-    <div class="wrap">
-      <h2 id="dentro-title">Las recetas por dentro</h2>
+      <p class="kicker">Míralo antes de comprar</p>
+      <h2 id="dentro-title">Las recetas <em>por dentro</em></h2>
       <p class="lede">Así se ve cada receta por dentro: foto real del libro, ingredientes en gramos y tazas, y qué hacer si algo falla.</p>
 
       <div class="carousel" id="recetasCarousel">
@@ -334,14 +294,13 @@
         <button type="button" class="carousel-btn carousel-next" aria-label="Página siguiente">›</button>
       </div>
 
-      <a href="#comprar" class="btn btn-primary btn-large js-cta repeat-cta" data-cta="block4-recetas">Quiero el libro</a>
+      <a href="https://checkoutbuilder.app/c/chk_p94vdi3" class="btn btn-primary btn-large js-cta repeat-cta" data-cta="block4-recetas">Quiero el libro</a>
     </div>
   </section>
 
-  <!-- PARA DESAYUNAR, PARA ALMORZAR, PARA CENAR Y MUCHO MÁS -->
-  <section class="section" id="recetas-valor" aria-labelledby="recetas-valor-title">
+  <section class="section section-tan" id="recetas-valor" aria-labelledby="recetas-valor-title">
     <div class="wrap">
-      <h2 id="recetas-valor-title">Para desayunar, para almorzar, para cenar y mucho más</h2>
+      <h2 id="recetas-valor-title">Para desayunar, para almorzar, para cenar <em>y mucho más</em></h2>
       <p class="lede">Seis de las más de 180 recetas, con su nombre debajo.</p>
       <div class="value-recipe-grid">
         <figure class="value-recipe-card">
@@ -369,12 +328,11 @@
           <figcaption>Torta de cumpleaños de vainilla</figcaption>
         </figure>
       </div>
-      <a href="#comprar" class="btn btn-primary btn-large js-cta repeat-cta" data-cta="block4b-valor">Quiero el libro</a>
+      <a href="https://checkoutbuilder.app/c/chk_p94vdi3" class="btn btn-primary btn-large js-cta repeat-cta" data-cta="block4b-valor">Quiero el libro</a>
     </div>
   </section>
 
-  <!-- UNA RECETA COMPLETA DE MUESTRA -->
-  <section class="section section-sand" id="receta-muestra" aria-labelledby="receta-muestra-title">
+  <section class="section" id="receta-muestra" aria-labelledby="receta-muestra-title">
     <div class="wrap">
       <h2 id="receta-muestra-title">Una receta completa, tal cual está en el libro</h2>
       <p class="lede">Así es cada una.</p>
@@ -397,6 +355,9 @@
           <div><span>Nivel</span>Fácil</div>
         </div>
         <p class="recipe-sample-tags">✓ Sin gluten &nbsp; ✓ Sin azúcar refinada</p>
+
+        <details class="recipe-more">
+        <summary>Ver la receta completa</summary>
 
         <div class="recipe-sample-cols">
           <div>
@@ -456,47 +417,88 @@
             <p>Hasta 3 días en la nevera, bien envuelto. Se congela en rebanadas hasta 2 meses; tuéstalo directo del congelador.</p>
           </div>
         </div>
+        </details>
       </article>
 
-      <a href="#comprar" class="btn btn-primary btn-large js-cta repeat-cta" data-cta="block5-receta-muestra">Quiero el libro</a>
+      <a href="https://checkoutbuilder.app/c/chk_p94vdi3" class="btn btn-primary btn-large js-cta repeat-cta" data-cta="block5-receta-muestra">Quiero el libro</a>
     </div>
   </section>
 
-  <!-- QUIÉN ES OLIVIA -->
-  <section class="section" id="quien-es-olivia" aria-labelledby="quien-es-olivia-title">
-    <div class="wrap olivia-wrap">
-      <h2 id="quien-es-olivia-title">Quién es Olivia</h2>
-      <img src="images/olivia-con-pastel.webp" alt="Olivia, en su cocina" width="350" height="400" class="olivia-photo" loading="lazy">
-      <p class="olivia-quote">"Hola, soy Olivia. Esta es mi mesa: larga, con sillas que no combinan, porque aquí cabe quien llegue."</p>
-      <p>Hice este recetario para quienes viven con diabetes, prediabetes o celiaquía, y para quienes los quieren. Para que vuelvas a comer pan y postres, y para que toda la mesa coma lo mismo.</p>
-      <p class="olivia-disclosure">Olivia es un personaje de La Mesa de Olivia, creado con inteligencia artificial.</p>
-      <a href="#comprar" class="btn btn-primary btn-large js-cta repeat-cta" data-cta="block6-olivia">Quiero el libro</a>
-    </div>
-  </section>
-
-  <!-- I. LISTO PARA EMPEZAR -->
-  <section class="section section-buy" id="comprar" aria-labelledby="comprar-title">
-    <div class="wrap buy-wrap">
-      <h2 id="comprar-title">¿Lista para volver a sentarte a la mesa sin comer aparte?</h2>
-      <div class="value-box">
-        <p class="value-box-title">Todo lo que recibes</p>
-        <ul class="value-list">
-          <li>Panadería Sin Culpa™: +180 recetas en 7 módulos</li>
-          <li>Menú 7 Días Listo</li>
-          <li>Lista Inteligente de Compras</li>
-          <li>Postres Sin Culpa PRO™</li>
-          <li>Guía Anti-Inflamación</li>
-          <li>Recetas Express</li>
-          <li>Bono sorpresa</li>
-        </ul>
-        <p class="value-price">$15 USD <span>pago único</span></p>
+  <section class="section section-sand" id="bonos" aria-labelledby="bonos-title">
+    <div class="wrap">
+      <h2 id="bonos-title">Y si te unes hoy, recibes estos <em>bonos exclusivos</em></h2>
+      <p class="bonos-subtitle">Diseñados para acelerar tus resultados desde la primera semana.</p>
+      <div class="bonus-grid">
+        <div class="bonus-card bonus-card--top">
+          <span class="bonus-top-tag">★ El más pedido</span>
+          <img src="images/bono-2-grande.webp" alt="Portada del bono Menú 7 Días Listo" width="248" height="336" loading="lazy">
+          <p class="bonus-price"><span class="bonus-price-strike">$9 USD</span> <span class="bonus-price-free">HOY GRATIS</span></p>
+          <h3>Menú 7 Días Listo</h3>
+          <p>El menú de toda la semana, ya armado: desayuno, almuerzo, merienda y cena, sin tener que pensarlo cada día.</p>
+        </div>
+        <div class="bonus-card bonus-card--top">
+          <span class="bonus-top-tag">★ El más pedido</span>
+          <img src="images/bono-5-grande.webp" alt="Portada del bono Lista Inteligente de Compras" width="248" height="336" loading="lazy">
+          <p class="bonus-price"><span class="bonus-price-strike">$11 USD</span> <span class="bonus-price-free">HOY GRATIS</span></p>
+          <h3>Lista Inteligente de Compras</h3>
+          <p>Qué comprar y dónde conseguirlo en Latinoamérica, con alternativas si no encuentras algo.</p>
+        </div>
+        <div class="bonus-card">
+          <img src="images/bono-1-grande.webp" alt="Portada del bono Postres Sin Culpa PRO™" width="248" height="336" loading="lazy">
+          <p class="bonus-price"><span class="bonus-price-strike">$12 USD</span> <span class="bonus-price-free">HOY GRATIS</span></p>
+          <h3>Postres Sin Culpa PRO™</h3>
+          <p>Recetas dulces sin gluten y sin azúcar refinada.</p>
+        </div>
+        <div class="bonus-card">
+          <img src="images/bono-3-grande.webp" alt="Portada del bono Guía Anti-Inflamación" width="248" height="336" loading="lazy">
+          <p class="bonus-price"><span class="bonus-price-strike">$10 USD</span> <span class="bonus-price-free">HOY GRATIS</span></p>
+          <h3>Guía Anti-Inflamación</h3>
+          <p>Ingredientes y combinaciones para cocinar más ligero.</p>
+        </div>
+        <div class="bonus-card">
+          <img src="images/bono-4-grande.webp" alt="Portada del bono Recetas Express" width="248" height="336" loading="lazy">
+          <p class="bonus-price"><span class="bonus-price-strike">$8 USD</span> <span class="bonus-price-free">HOY GRATIS</span></p>
+          <h3>Recetas Express</h3>
+          <p>Panes, postres y masas en pocos minutos.</p>
+        </div>
+        <div class="bonus-card">
+          <img src="images/bono-6-grande.webp" alt="Bono sorpresa" width="248" height="336" loading="lazy">
+          <p class="bonus-price"><span class="bonus-price-strike">$10 USD</span> <span class="bonus-price-free">HOY GRATIS</span></p>
+          <h3>Bono sorpresa</h3>
+          <p>Lo descubres al acceder.</p>
+        </div>
       </div>
-      <a href="https://checkoutbuilder.app/c/chk_p94vdi3" class="btn btn-primary btn-large js-cta" data-cta="buy-section">Quiero el libro</a>
+      <p class="bonus-footer">Los bonos suman <span class="bonus-footer-value">$60 USD</span> por separado. Con el libro, los recibes sin costo extra.</p>
+      <a href="https://checkoutbuilder.app/c/chk_p94vdi3" class="btn btn-primary btn-large js-cta repeat-cta" data-cta="bonos">👉 Quiero mis bonos ahora</a>
+    </div>
+  </section>
+
+  <!-- OFERTA -->
+  <section class="section section-dark section-offer" id="comprar" aria-labelledby="comprar-title">
+    <div class="wrap buy-wrap">
+      <h2 id="comprar-title">Todo lo que <em>recibes hoy</em></h2>
+      <img src="images/todo-incluido.webp" alt="El libro Panadería Sin Culpa™ junto a sus bonos" width="800" height="800" class="offer-mockup" loading="lazy">
+      <ul class="offer-list">
+          <li><span class="offer-item"><strong>Panadería Sin Culpa™</strong>Método completo: +180 recetas y 7 sistemas</span><span class="offer-free">$22</span></li>
+          <li><span class="offer-item"><strong>Menú 7 Días Listo</strong>Tu semana organizada</span><span class="offer-free">$9</span></li>
+          <li><span class="offer-item"><strong>Lista Inteligente de Compras</strong>Qué comprar y dónde</span><span class="offer-free">$11</span></li>
+          <li><span class="offer-item"><strong>Postres Sin Culpa PRO™</strong>Recetas dulces</span><span class="offer-free">$12</span></li>
+          <li><span class="offer-item"><strong>Guía Anti-Inflamación</strong>Para cocinar más ligero</span><span class="offer-free">$10</span></li>
+          <li><span class="offer-item"><strong>Recetas Express</strong>En pocos minutos</span><span class="offer-free">$8</span></li>
+          <li><span class="offer-item"><strong>Bono sorpresa</strong>Lo descubres al acceder</span><span class="offer-free">$10</span></li>
+      </ul>
+      <p class="offer-total">Valor total: <s>$82 USD</s></p>
+      <div class="pay-card">
+        <p class="pay-label">Solo por hoy pagas</p>
+        <p class="pay-price">$15 <span>USD</span></p>
+        <p class="pay-note">Pago único · Acceso inmediato · Sin suscripciones</p>
+      </div>
+      <a href="https://checkoutbuilder.app/c/chk_p94vdi3" class="btn btn-primary btn-large js-cta" data-cta="buy-section">👉 Quiero acceso ahora por $15</a>
       <p class="micro-note">En la página de pago puedes sumar, si quieres, el Kit de Emergencia Antifallas™ (+$10) y el Banco de Sustituciones Inteligentes™ (+$7).</p>
       <ul class="trust-strip trust-strip--center">
-        <li>✓ Pago único, sin suscripciones</li>
-        <li>✓ Garantía de 7 días</li>
-        <li>✓ Libro digital en PDF</li>
+        <li>🛡️ Garantía de 7 días</li>
+        <li>📥 Acceso en tu área de miembros</li>
+        <li>🔒 Sin cobros futuros</li>
       </ul>
     </div>
   </section>
@@ -509,21 +511,32 @@
     </div>
   </section>
 
-  <!-- H. GARANTÍA -->
+  <!-- GARANTÍA -->
   <section class="section" id="garantia-section" aria-labelledby="garantia-title">
-    <div class="wrap guarantee-wrap">
-      <img src="images/garantia.webp" alt="Sello de garantía de 7 días" width="160" height="138" class="guarantee-seal" loading="lazy">
-      <div>
-        <h2 id="garantia-title">Garantía de 7 días.</h2>
+    <div class="wrap">
+      <div class="guarantee-card">
+        <img src="images/garantia.webp" alt="Sello de garantía de 7 días" width="160" height="138" class="guarantee-seal" loading="lazy">
+        <h2 id="garantia-title">Garantía de 7 días</h2>
         <p>Prueba el libro y, si no es lo que esperabas, escríbenos dentro de los 7 días y te devolvemos tu dinero.</p>
+        <p class="guarantee-close">El riesgo lo asumimos nosotros, no tú.</p>
       </div>
     </div>
   </section>
 
-  <!-- J. PREGUNTAS FRECUENTES -->
-  <section class="section section-sand" id="faq" aria-labelledby="faq-title">
+  <section class="section section-sand" id="quien-es-olivia" aria-labelledby="quien-es-olivia-title">
+    <div class="wrap olivia-wrap">
+      <h2 id="quien-es-olivia-title">Quién es Olivia</h2>
+      <img src="images/olivia-con-pastel.webp" alt="Olivia, en su cocina" width="350" height="400" class="olivia-photo" loading="lazy">
+      <p class="olivia-quote">"Hola, soy Olivia. Esta es mi mesa: larga, con sillas que no combinan, porque aquí cabe quien llegue."</p>
+      <p>Hice este recetario para quienes viven con diabetes, prediabetes o celiaquía, y para quienes los quieren. Para que vuelvas a comer pan y postres, y para que toda la mesa coma lo mismo.</p>
+      <a href="https://checkoutbuilder.app/c/chk_p94vdi3" class="btn btn-primary btn-large js-cta repeat-cta" data-cta="block6-olivia">Quiero el libro</a>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
-      <h2 id="faq-title">Preguntas frecuentes</h2>
+      <p class="kicker">Resolvamos tus dudas</p>
+      <h2 id="faq-title">Preguntas <em>frecuentes</em></h2>
       <div class="accordion accordion-faq">
         <details class="accordion-item">
           <summary><span>¿Cómo recibo el libro?</span></summary>
@@ -566,6 +579,17 @@
           <p>No. Las frutas y otros ingredientes pueden aportar azúcares naturales; las recetas no llevan azúcar refinada.</p>
         </details>
       </div>
+    </div>
+  </section>
+
+  <!-- CIERRE -->
+  <section class="section section-dark section-final" aria-labelledby="final-title">
+    <div class="wrap buy-wrap">
+      <h2 id="final-title">Tu próximo pan recién horneado <em>te está esperando</em></h2>
+      <p>O sigues intentando con recetas que fallan… o decides hoy volver a disfrutar el pan, sin culpa y sin miedo, junto a los que amas.</p>
+      <img src="images/pan-corte-textura.webp" alt="Pan recién horneado con miga esponjosa" width="900" height="900" class="final-photo" loading="lazy">
+      <p class="final-price">$15 USD <span>Pago único · Sin suscripciones</span></p>
+      <a href="https://checkoutbuilder.app/c/chk_p94vdi3" class="btn btn-primary btn-large js-cta " data-cta="final">👉 Sí, quiero hornear sin culpa</a>
     </div>
   </section>
 

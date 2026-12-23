@@ -193,21 +193,14 @@ async function setupTestimonials() {
 /* ====================== Barra fija móvil ====================== */
 function setupStickyBar() {
   const bar = document.getElementById("stickyBar");
-  // Aparece en cuanto empieza a verse la sección 2 ("¿Esto es para ti?")
-  // y se queda visible el resto de la página (no se vuelve a ocultar).
-  const target = document.getElementById("fit-check");
+  // Solo aparece cuando el botón de la primera pantalla ya quedó arriba,
+  // para no tapar el inicio ni repetir el mismo botón.
+  const target = document.querySelector(".hero .js-cta");
   if (!bar || !target) return;
 
-  const io = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        bar.hidden = false;
-        io.disconnect();
-      }
-    },
-    { threshold: 0 }
-  );
-  io.observe(target);
+  const actualizar = () => { bar.hidden = target.getBoundingClientRect().bottom > 0; };
+  window.addEventListener("scroll", actualizar, { passive: true });
+  actualizar();
 }
 
 /* ====================== ViewContent al llegar al pago ====================== */

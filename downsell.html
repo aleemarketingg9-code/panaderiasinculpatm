@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Última oportunidad — Método Textura Perfecta™</title>
-<meta name="description" content="Última oportunidad de llevar el Método Textura Perfecta™ a mitad de precio.">
+<meta name="description" content="El Método Textura Perfecta™ a mitad de precio: $10 USD.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,9 +29,9 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-text-top offer-text">
-        <p class="warn-badge">⚠ Espera — este descuento no vuelve a aparecer</p>
-        <h1>Sabemos que preferiste no llevarlo.<br><span class="offer-highlight">Pero esto no lo vamos a repetir.</span></h1>
-        <p class="offer-sub">El <span class="offer-highlight">Método Textura Perfecta™</span> sigue aquí — ahora a mitad de precio. Una sola vez. Cuando salgas de esta pantalla, esta oferta desaparece.</p>
+        <p class="warn-badge">Espera: ahora a mitad de precio</p>
+        <h1>Sabemos que preferiste no llevarlo.<br><span class="offer-highlight">Por eso te lo dejamos a mitad de precio.</span></h1>
+        <p class="offer-sub">El <span class="offer-highlight">Método Textura Perfecta™</span> sigue aquí, ahora a mitad de precio, para que lo sumes a tu libro.</p>
       </div>
 
       <div class="hero-media">
@@ -40,14 +40,16 @@
 
       <div class="hero-text-bottom offer-text">
         <div class="price-block">
-          <p class="price-block-note">Última oportunidad — precio que no se repite en ningún otro lugar</p>
-          <p><span class="price-block-regular">$19.99 USD</span><span class="price-block-final">$9.99 USD</span></p>
-          <p class="price-block-sub">50% de descuento · Solo en esta pantalla, solo ahora</p>
+          <p class="price-block-note">El mismo método, a mitad de precio</p>
+          <p><span class="price-block-regular">$20 USD</span><span class="price-block-final">$10 USD</span></p>
+          <p class="price-block-sub">50% de descuento · Pago único</p>
         </div>
 
-        <a href="#comprar-downsell" class="btn btn-primary btn-large btn-bounce js-cta" data-cta="downsell-hero">👍 Sí, quiero el Método Textura Perfecta™ por solo $9.99</a>
+        <a id="wc-1click" class="btn btn-primary btn-large btn-bounce js-cta" data-cta="downsell-hero" href="https://checkoutbuilder.app/api/upsell/go?c=chk_p94vdi3&amp;o=downsell"><span>👍 Sí, quiero el Método Textura Perfecta™<span id="wc-1click-precio"></span></span></a>
+        <p id="wc-1click-estado" role="status" hidden></p>
+        <a id="wc-1click-seguir" class="btn btn-primary btn-large" href="gracias.html" hidden>Continuar a mi libro</a>
 
-        <p class="offer-decline"><a href="gracias.html">No gracias, continuar sin el método</a></p>
+        <p class="offer-decline"><a data-wc-rechazar href="https://checkoutbuilder.app/api/upsell/skip?c=chk_p94vdi3&amp;o=downsell">No gracias, continuar sin el método</a></p>
       </div>
     </div>
   </section>
@@ -64,7 +66,7 @@
         <li>✕ Densas</li>
         <li>✕ Con textura "fit" — muy diferente a lo que esperabas</li>
       </ul>
-      <p style="margin-top:24px;">¿Vale $9.99 resolver esto? Eso es menos de lo que cuesta una bolsa de harina.</p>
+      <p style="margin-top:24px;">¿Vale $10 resolver esto? Eso es menos de lo que cuesta una bolsa de harina.</p>
       <p class="offer-reframe-quote">"Ya sabes lo que hace. Ahora decides si lo quieres a mitad de precio."</p>
     </div>
   </section>
@@ -72,13 +74,13 @@
   <!-- Módulos (resumen) -->
   <section class="offer-problem section-sand">
     <div class="wrap">
-      <p class="warn-badge" style="display:block; text-align:center; width:fit-content; margin:0 auto 14px;">El mismo método completo — ahora a $9.99 USD</p>
+      <p class="warn-badge" style="display:block; text-align:center; width:fit-content; margin:0 auto 14px;">El mismo método completo — ahora a $10 USD</p>
       <h2 style="text-align:center">Método Textura Perfecta™</h2>
-      <p class="lede">Cómo lograr pan, masas y postres con textura real — ahora al precio más bajo que existirá.</p>
+      <p class="lede">Cómo lograr pan, masas y postres con textura real — ahora a mitad de precio.</p>
 
       <img src="images/pan-grupo-textura.webp" alt="Variedad de panes y masas artesanales" width="900" height="900" class="offer-photo" loading="lazy">
 
-      <p class="lede" style="margin-top:28px;">El contenido no cambió. Los 5 módulos están completos. Lo único diferente es que ahora cuesta $9.99 USD.</p>
+      <p class="lede" style="margin-top:28px;">El contenido no cambió. Los 5 módulos están completos. Lo único diferente es que ahora cuesta $10 USD.</p>
 
       <div class="module-list">
         <div class="module-item">
@@ -129,7 +131,7 @@
   <!-- Última oportunidad -->
   <section class="offer-reframe">
     <div class="wrap">
-      <h2>Esta es tu última oportunidad — y el precio más bajo posible</h2>
+      <h2>Última oportunidad de sumarlo a tu compra</h2>
     </div>
   </section>
 
@@ -149,15 +151,7 @@
         </ul>
       </div>
 
-      <div class="countdown" id="downsellCountdownWrap2">
-        <span class="countdown-label">Este precio de $9.99 desaparece en:</span>
-        <span class="countdown-time">
-          <span class="countdown-box" id="downsellMin2">10</span>
-          <span class="countdown-sep">:</span>
-          <span class="countdown-box" id="downsellSec2">00</span>
-        </span>
-      </div>
-      <div id="downsellCheckout" class="whop-embed-container"></div>
+      <a href="#wc-1click" class="btn btn-primary btn-large" data-wc-repetir>👍 Sí, quiero el Método Textura Perfecta™ — $10 USD</a>
     </div>
   </section>
 
@@ -211,16 +205,7 @@
   initOfferPage({
     clarityId: "z6r5mlnddf",
     metaPixelId: "4039427159523335",
-    checkoutContainerId: "downsellCheckout",
-    whopPlanId: "plan_4rhixJXQjfsDe",
-    // El cronómetro solo va al final, junto al checkout — no arriba en el hero.
-    countdown: {
-      key: "downsell",
-      minutes: 10,
-      minutesId: "downsellMin2",
-      secondsId: "downsellSec2",
-      wrapId: "downsellCountdownWrap2",
-    },
+    oferta: "downsell",
   });
 </script>
 </body>

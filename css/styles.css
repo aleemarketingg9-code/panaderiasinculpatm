@@ -1226,3 +1226,8 @@ body.checkout-modal-open { overflow: hidden; }
 
 /* El aviso de oferta vacío no debe verse */
 .launch-badge[hidden] { display: none; }
+
+/* Botón de compra en un clic (upsell / downsell) */
+.offer-text [hidden], .offer-wrap [hidden] { display: none !important; }
+#wc-1click[aria-disabled="true"] { opacity: 0.6; pointer-events: none; }
+#wc-1click-estado { margin: 12px 0; font-weight: 700; text-align: center; }

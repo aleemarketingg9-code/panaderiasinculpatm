@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Antes de continuar — Método Textura Perfecta™</title>
-<meta name="description" content="Oferta única después de tu compra de Panadería Sin Culpa™: el Método Textura Perfecta™.">
+<meta name="description" content="Complemento para tu compra de Panadería Sin Culpa™: el Método Textura Perfecta™, $20 USD.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -40,14 +40,16 @@
 
       <div class="hero-text-bottom offer-text">
         <div class="price-block">
-          <p class="price-block-note">Oferta de una sola vez, solo en esta pantalla</p>
-          <p><span class="price-block-regular">$47 USD</span><span class="price-block-final">$19.99 USD</span></p>
-          <p class="price-block-sub">Pago único · Acceso inmediato · Hoy, solo por ser cliente</p>
+          <p class="price-block-note">Súmalo ahora, antes de entrar a tu libro</p>
+          <p><span class="price-block-final">$20 USD</span></p>
+          <p class="price-block-sub">Pago único · Acceso en tu área de miembros</p>
         </div>
 
-        <a href="#comprar-upsell" class="btn btn-primary btn-large btn-bounce js-cta" data-cta="upsell-hero">👍 Sí, quiero el Método Textura Perfecta™</a>
+        <a id="wc-1click" class="btn btn-primary btn-large btn-bounce js-cta" data-cta="upsell-hero" href="https://checkoutbuilder.app/api/upsell/go?c=chk_p94vdi3&amp;o=upsell"><span>👍 Sí, quiero el Método Textura Perfecta™<span id="wc-1click-precio"></span></span></a>
+        <p id="wc-1click-estado" role="status" hidden></p>
+        <a id="wc-1click-seguir" class="btn btn-primary btn-large" href="gracias.html" hidden>Continuar a mi libro</a>
 
-        <p class="offer-decline"><a href="downsell.html">No gracias, continuar sin el método</a></p>
+        <p class="offer-decline"><a data-wc-rechazar href="https://checkoutbuilder.app/api/upsell/skip?c=chk_p94vdi3&amp;o=upsell">No gracias, continuar sin el método</a></p>
       </div>
     </div>
   </section>
@@ -147,16 +149,8 @@
         </ul>
       </div>
 
-      <div class="countdown" id="upsellCountdownWrap2">
-        <span class="countdown-label">Esta oferta desaparece en:</span>
-        <span class="countdown-time">
-          <span class="countdown-box" id="upsellMin2">15</span>
-          <span class="countdown-sep">:</span>
-          <span class="countdown-box" id="upsellSec2">00</span>
-        </span>
-      </div>
-      <div id="upsellCheckout" class="whop-embed-container"></div>
-      <p class="offer-decline"><a href="downsell.html">No gracias, continuar sin el método</a></p>
+      <a href="#wc-1click" class="btn btn-primary btn-large" data-wc-repetir>👍 Sí, quiero el Método Textura Perfecta™ — $20 USD</a>
+      <p class="offer-decline"><a data-wc-rechazar href="https://checkoutbuilder.app/api/upsell/skip?c=chk_p94vdi3&amp;o=upsell">No gracias, continuar sin el método</a></p>
     </div>
   </section>
 
@@ -210,16 +204,7 @@
   initOfferPage({
     clarityId: "z6r5mlnddf",
     metaPixelId: "4039427159523335",
-    checkoutContainerId: "upsellCheckout",
-    whopPlanId: "plan_rlHSiwckJlejY",
-    // El cronómetro solo va al final, junto al checkout — no arriba en el hero.
-    countdown: {
-      key: "upsell",
-      minutes: 15,
-      minutesId: "upsellMin2",
-      secondsId: "upsellSec2",
-      wrapId: "upsellCountdownWrap2",
-    },
+    oferta: "upsell",
   });
 </script>
 </body>

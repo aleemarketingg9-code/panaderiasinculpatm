@@ -5,6 +5,20 @@ hora, código, qué cambió, qué señal mirar, resultado a 24 y 48 horas.
 Para volver atrás: `git revert <commit>` del código correspondiente, o
 promover el despliegue anterior en Vercel.
 
+## 2026-12-23 — Página principal combinada (orgánica + publicidad)
+
+- Diseño de la página de publicidad (titulares, secciones oscuras, fotos, 3 verdades, 7 sistemas, antes/después, bloque de oferta) con el contenido de la orgánica. Nuevo css/landing.css.
+- Sin testimonios, cifras de clientas, contador.
+- La barra de compra de abajo aparece solo después del primer botón.
+- 3 verdades sin fotos; oferta con valor total tachado ($82) y "Solo por hoy pagas $15"; botones de compra con movimiento (verdes en la oferta y el cierre); se quitó la nota de que Olivia es un personaje.
+- Volver atrás: git restore index.html js/script.js y borrar css/landing.css.
+
+## 2026-12-23 — Upsell y downsell con compra en 1 clic
+
+- Botón de Checkouts (1 clic) en upsell.html y downsell.html en lugar del pago incrustado. Precios 20 y 10 USD, sin cuenta regresiva ni 47 tachado.
+- Tras comprar aparece "Continuar a mi libro" (antes quedaba el "No gracias").
+- Falta comprobar un cobro real de un clic.
+
 ## 2026-12-23 — Optimización para tráfico pago
 
 - Botones "Quiero el libro" van al checkout builder de Whop (chk_p94vdi3); se quitaron el pago incrustado, la ventana de pago y los complementos propios (dos de sus planes ya no existían).
