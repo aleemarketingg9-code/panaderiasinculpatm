@@ -5,6 +5,11 @@ hora, código, qué cambió, qué señal mirar, resultado a 24 y 48 horas.
 Para volver atrás: `git revert <commit>` del código correspondiente, o
 promover el despliegue anterior en Vercel.
 
+## 2026-12-23 — Textos
+
+- "Esto es para ti si tienes diabetes... o simplemente quieres cuidar de tu salud".
+- "Acceso inmediato y permanente, de por vida" (principal y upsell).
+
 ## 2026-12-23 — Botones de arriba bajan a la oferta
 
 - El primer botón y el de la barra de abajo ya no van directo al pago: bajan a "Todo lo que recibes hoy".
