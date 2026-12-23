@@ -5,6 +5,13 @@ hora, código, qué cambió, qué señal mirar, resultado a 24 y 48 horas.
 Para volver atrás: `git revert <commit>` del código correspondiente, o
 promover el despliegue anterior en Vercel.
 
+## 2026-12-23 — Optimización para tráfico pago
+
+- Botones "Quiero el libro" van al checkout builder de Whop (chk_p94vdi3); se quitaron el pago incrustado, la ventana de pago y los complementos propios (dos de sus planes ya no existían).
+- Precio en la página: $15 USD (lo que cobra Whop). Antes decía $12.99.
+- Nuevo: 3 verdades, resumen "Todo lo que recibes", 3 preguntas frecuentes; bonos más arriba; acceso por el área de miembros.
+- Sin testimonios, cifras de clientas ni cuenta regresiva.
+
 ## 2026-11-11 — D1 a D8 (lote único, brief "Molde Carmencita")
 
 Commit anterior a este lote: `d4efd5c` (último despliegue estable previo).

@@ -1196,3 +1196,33 @@ body.checkout-modal-open { overflow: hidden; }
 .olivia-quote { font-family: var(--font-display); font-size: 1.15rem; font-style: italic; color: var(--color-ink); margin-bottom: 18px; }
 .olivia-disclosure { font-size: 0.82rem; color: var(--color-ink-faint); }
 
+/* ============ 3 verdades ============ */
+.truths-title { text-align: center; margin: 32px 0 18px; }
+.truth-cards { list-style: none; padding: 0; margin: 0 auto; max-width: 640px; display: flex; flex-direction: column; gap: 14px; }
+.truth-card { background: var(--color-sand); border-radius: var(--radius-md); padding: 18px 20px; text-align: left; }
+.truth-card h3 { display: flex; gap: 12px; align-items: flex-start; font-size: 1.05rem; margin: 0 0 10px; }
+.truth-card p { font-size: 0.95rem; margin: 0 0 8px; }
+.truth-card strong { display: block; font-size: 0.8rem; }
+.truth-old { color: var(--color-ink-soft); }
+.truth-new strong { color: var(--color-primary); }
+
+/* ============ Resumen de compra ============ */
+.value-box { background: var(--color-card); color: var(--color-ink); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); padding: 20px 22px; margin: 0 auto 20px; max-width: 440px; text-align: left; }
+.value-box-title { font-family: var(--font-display); font-weight: 700; margin-bottom: 10px; }
+.value-list { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; }
+.value-list li::before { content: "✓ "; color: var(--color-primary); font-weight: 800; }
+.value-price { font-family: var(--font-display); font-weight: 800; font-size: 2rem; text-align: center; margin: 0; }
+.value-price span { font-family: inherit; font-size: 0.9rem; font-weight: 500; color: var(--color-ink-soft); }
+
+/* Botón de compra visible sin desplazarse en pantallas de computador */
+@media (min-width: 700px) and (max-height: 900px) {
+  .hero { padding: 20px 0 28px; }
+  .hero h1 { font-size: 2.3rem; line-height: 1.15; margin-bottom: 0.3em; }
+  .hero .tag-row { display: none; }
+  .hero .hero-sub, .hero .hero-line { margin-bottom: 0.5em; }
+  .hero .price-row { margin-bottom: 10px; }
+  .hero .trust-strip { margin-top: 10px; }
+}
+
+/* El aviso de oferta vacío no debe verse */
+.launch-badge[hidden] { display: none; }

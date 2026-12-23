@@ -7,22 +7,12 @@ const CONFIG = {
   CLARITY_ID: "z6r5mlnddf",
   META_PIXEL_ID: "4039427159523335",
 
-  // Checkout real de Whop. Cambia según qué adicionales (order bumps)
-  // estén marcados arriba del checkout.
-  WHOP_PLAN_ID: "plan_GTR0eMPQQz1WM",
-  WHOP_PLAN_VARIANTS: {
-    none: "plan_GTR0eMPQQz1WM",
-    addon1: "plan_9BKyukF8bdF54",
-    addon2: "plan_PxmrmPHV84oYs",
-    both: "plan_pW7NT7xJkHbWv",
-  },
-
-  // Enlace directo de respaldo (se usa solo si WHOP_PLAN_ID queda vacío).
-  WHOP_FALLBACK_URL: "https://whop.com/checkout/plan_GTR0eMPQQz1WM",
+  // Checkout de Whop (checkout builder). Los complementos se eligen allá.
+  CHECKOUT_URL: "https://checkoutbuilder.app/c/chk_p94vdi3",
 
   // Precio. Si no hay precio regular confirmado todavía, deja REGULAR_PRICE
-  // en null: se muestra solo "$12.99 USD" sin tachado ni cuenta regresiva.
-  PRICE: "$12.99 USD",
+  // en null: se muestra solo "$15 USD" sin tachado ni cuenta regresiva.
+  PRICE: "$15 USD",
   REGULAR_PRICE: null, // ej: "$47 USD"
   OFFER_END_ISO: null, // ej: "2026-12-15T23:59:59-05:00" (fecha real, no se reinicia)
 
@@ -102,8 +92,6 @@ function renderPrice() {
   if (priceDisplay) priceDisplay.innerHTML = priceHtml;
   const stickyPrice = document.getElementById("stickyPriceDisplay");
   if (stickyPrice) stickyPrice.textContent = CONFIG.PRICE;
-  const modalPriceLine = document.getElementById("modalPriceLine");
-  if (modalPriceLine) modalPriceLine.textContent = "Libro digital · " + CONFIG.PRICE + " · pago único";
 
   // {{FECHA_FIN_PRECIO}} — solo se muestra si CONFIG.OFFER_END_ISO tiene una
   // fecha real y futura. Sin fecha real, no se muestra ningún texto de
@@ -126,139 +114,22 @@ function renderPrice() {
 }
 
 /* ====================== Checkout (Whop) ====================== */
-let whopScriptLoaded = false;
-let whopScriptLoading = false;
-
-function loadWhopScript(onReady) {
-  if (whopScriptLoaded) { onReady(); return; }
-  if (whopScriptLoading) {
-    // ya se está cargando: espera a que termine
-    const check = setInterval(() => {
-      if (whopScriptLoaded) { clearInterval(check); onReady(); }
-    }, 50);
-    return;
-  }
-  whopScriptLoading = true;
-  const script = document.createElement("script");
-  script.src = "https://cdn.whop.com/elements/amber/elements.js";
-  script.setAttribute("data-whop-elements", "");
-  script.onload = () => {
-    whopScriptLoaded = true;
-    onReady();
-  };
-  document.head.appendChild(script);
-}
-
-function mountWhopCheckout(planId) {
-  const container = document.getElementById("whopEmbedContainer");
-  container.innerHTML = "";
-  const mountPoint = document.createElement("div");
-  mountPoint.id = "whop-checkout";
-  container.appendChild(mountPoint);
-
-  loadWhopScript(() => {
-    const v = getOriginParam();
-    const attribution = getAttribution();
-    const checkout = window.WhopElements().checkout.create({
-      plan: planId,
-      locale: "es",
-      attribution: attribution,
-      metadata: v ? { v: v } : undefined,
+// Los botones ya traen el enlace en el HTML (funcionan sin este script).
+// Aquí se les agrega el origen del anuncio para poder reconocerlo en Whop.
+function setupCheckoutLinks() {
+  const entrada = new URL(window.location.href).searchParams;
+  const origen = getAttribution();
+  document.querySelectorAll('a.js-cta').forEach((a) => {
+    const url = new URL(CONFIG.CHECKOUT_URL);
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"].forEach((k) => {
+      if (entrada.get(k)) url.searchParams.set(k, entrada.get(k));
     });
-    checkout.create("checkout").mount("#whop-checkout");
-  });
-}
-
-function getSelectedPlan() {
-  const addon1 = document.getElementById("addon1")?.checked;
-  const addon2 = document.getElementById("addon2")?.checked;
-  const variants = CONFIG.WHOP_PLAN_VARIANTS;
-  if (addon1 && addon2) return variants.both;
-  if (addon1) return variants.addon1;
-  if (addon2) return variants.addon2;
-  return variants.none;
-}
-
-function updateAddonTotal() {
-  const checkboxes = document.querySelectorAll(".addon-checkbox");
-  let total = 0;
-  checkboxes.forEach((cb, i) => {
-    const confirmEl = document.getElementById("addonConfirm" + (i + 1));
-    if (cb.checked) {
-      total += parseFloat(cb.dataset.price || "0");
-      if (confirmEl) {
-        confirmEl.querySelector("span").textContent = cb.dataset.name || "";
-        confirmEl.hidden = false;
-      }
-    } else if (confirmEl) {
-      confirmEl.hidden = true;
+    if (getOriginParam()) {
+      url.searchParams.set("utm_source", origen.utmSource);
+      if (origen.utmCampaign) url.searchParams.set("utm_campaign", origen.utmCampaign);
     }
+    a.href = url.toString();
   });
-  const totalEl = document.getElementById("addonTotal");
-  const totalValueEl = document.getElementById("addonTotalValue");
-  if (!totalEl || !totalValueEl) return;
-  if (total > 0) {
-    totalValueEl.textContent = "$" + total.toFixed(2) + " USD";
-    totalEl.hidden = false;
-  } else {
-    totalEl.hidden = true;
-  }
-}
-
-function setupAddonOffers() {
-  const checkboxes = document.querySelectorAll(".addon-checkbox");
-  if (!checkboxes.length) return;
-  checkboxes.forEach((cb) => {
-    cb.addEventListener("change", () => {
-      updateAddonTotal();
-      mountWhopCheckout(getSelectedPlan());
-    });
-  });
-}
-
-let ensureWhopMounted = () => {};
-
-function setupCheckout() {
-  const container = document.getElementById("whopEmbedContainer");
-  const mainLink = document.getElementById("mainCheckoutLink");
-
-  if (CONFIG.WHOP_PLAN_ID) {
-    // Embed oficial de Whop (snippet "JavaScript" generado desde el panel de
-    // Whop para este plan): queda en la página, sin salir ni abrir pestañas,
-    // lo que funciona bien también dentro del navegador interno de Instagram.
-    // Velocidad: el script y el iframe de Whop pesan y no son gratis de
-    // cargar, así que se montan solo cuando la persona se acerca a #comprar
-    // (scroll normal) o abre la ventana de pago (D7) — nunca antes.
-    let mounted = false;
-    ensureWhopMounted = () => {
-      if (mounted) return;
-      mounted = true;
-      mountWhopCheckout(getSelectedPlan());
-    };
-    const comprarSection = document.getElementById("comprar");
-    if (comprarSection && "IntersectionObserver" in window) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          if (entries[0].isIntersecting) {
-            ensureWhopMounted();
-            io.disconnect();
-          }
-        },
-        { rootMargin: "600px 0px" }
-      );
-      io.observe(comprarSection);
-    } else {
-      ensureWhopMounted();
-    }
-    setupAddonOffers();
-
-    if (mainLink) mainLink.style.display = "none";
-  } else if (CONFIG.WHOP_FALLBACK_URL) {
-    if (mainLink) mainLink.href = CONFIG.WHOP_FALLBACK_URL;
-  } else {
-    container.innerHTML =
-      '<p class="whop-embed-placeholder">Estamos conectando el pago. Mientras tanto este botón no completa la compra — avisa a Alejandra si lo ves en producción.</p>';
-  }
 }
 
 /* ====================== Carrusel de recetas (vitrina) ====================== */
@@ -364,82 +235,18 @@ function setupCtaTracking() {
   });
 }
 
-/* ====================== D7: ventana de pago dentro de la página ======================
-   Los botones "Quiero el libro" de arriba de la página llevan a #comprar con
-   href normal (si este script no corre, el navegador hace scroll al ancla
-   como hasta ahora: el pago actual sigue funcionando igual). Cuando el script
-   sí corre, el clic abre #comprar como ventana superpuesta en vez de bajar. */
-function setupCheckoutModal() {
-  const modal = document.getElementById("comprar");
-  const backdrop = document.getElementById("checkoutModalBackdrop");
-  const closeBtn = document.getElementById("checkoutModalClose");
-  const triggers = document.querySelectorAll('a.js-cta[href="#comprar"]');
-  if (!modal || !backdrop || !closeBtn || !triggers.length) return;
-
-  function onKeydown(e) {
-    if (e.key === "Escape") closeModal();
-  }
-
-  function openModal() {
-    document.body.classList.add("checkout-modal-open");
-    modal.classList.add("checkout-modal--active");
-    modal.setAttribute("role", "dialog");
-    modal.setAttribute("aria-modal", "true");
-    document.addEventListener("keydown", onKeydown);
-    ensureWhopMounted();
-  }
-
-  function closeModal() {
-    document.body.classList.remove("checkout-modal-open");
-    modal.classList.remove("checkout-modal--active");
-    modal.removeAttribute("role");
-    modal.removeAttribute("aria-modal");
-    document.removeEventListener("keydown", onKeydown);
-  }
-
-  triggers.forEach((a) => {
-    a.addEventListener("click", (e) => {
-      e.preventDefault();
-      openModal();
-    });
-  });
-  closeBtn.addEventListener("click", closeModal);
-  backdrop.addEventListener("click", closeModal);
-}
-
-/* ====================== Pasar el origen (?v=) al checkout ====================== */
-function appendOriginToCheckoutLinks() {
-  const v = getOriginParam();
-  if (!v) return;
-  const link = document.getElementById("mainCheckoutLink");
-  if (link && link.href && link.href !== "#" && !link.href.endsWith("#")) {
-    try {
-      const u = new URL(link.href);
-      u.searchParams.set("utm_source", v);
-      link.href = u.toString();
-    } catch (e) {}
-  }
-}
-
 /* ====================== Init ====================== */
 document.addEventListener("DOMContentLoaded", () => {
   getOriginParam();
   loadMetaPixel(CONFIG.META_PIXEL_ID);
   loadClarity(CONFIG.CLARITY_ID);
-  if (window.clarity) window.clarity("set", "cambio", "D1-D8");
+  if (window.clarity) window.clarity("set", "cambio", "checkout-15");
   renderPrice();
-  setupCheckout();
-  appendOriginToCheckoutLinks();
+  setupCheckoutLinks();
   setupFooterLinks();
   setupTestimonials();
   setupStickyBar();
   setupViewContentTracking();
   setupCtaTracking();
   setupCarousel();
-  try {
-    setupCheckoutModal();
-  } catch (e) {
-    // D7: si la ventana de pago falla al iniciar, los botones "Quiero el
-    // libro" conservan su comportamiento normal (scroll a #comprar).
-  }
 });
