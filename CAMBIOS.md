@@ -5,6 +5,13 @@ hora, código, qué cambió, qué señal mirar, resultado a 24 y 48 horas.
 Para volver atrás: `git revert <commit>` del código correspondiente, o
 promover el despliegue anterior en Vercel.
 
+## 2026-12-23 — Oferta del Pack Mesa de Fiesta en la página de gracias
+
+- Debajo de la confirmación: oferta de los 3 libros (45 recetas) por 12 USD, con fotos sacadas de los libros.
+- El botón va al enlace de pago de Whop (plan_THoN92m7ZqJOE); no es compra en 1 clic.
+- El libro de bebidas pasa a llamarse "Bebidas Sin Azúcar" (también en el área de miembros y en el PDF).
+- Señal a mirar: ventas del Pack en Whop.
+
 ## 2026-12-23 — Textos
 
 - "Esto es para ti si tienes diabetes... o simplemente quieres cuidar de tu salud".
