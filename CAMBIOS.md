@@ -5,6 +5,12 @@ hora, código, qué cambió, qué señal mirar, resultado a 24 y 48 horas.
 Para volver atrás: `git revert <commit>` del código correspondiente, o
 promover el despliegue anterior en Vercel.
 
+## 2026-12-23 — Downsell del Pack y aviso de compra confirmada
+
+- Nueva pack-downsell.html: el mismo Pack a $6 (plan_RuqE40GBTPi7k). Se llega con "No gracias" desde pack.html.
+- Las dos páginas del Pack abren con "Tu compra está confirmada. Pero antes, no te pierdas esta oportunidad."
+- El pago incrustado quedó en js/pack.js, compartido por las dos.
+
 ## 2026-12-23 — El Pack pasa a su propia página, antes de la de gracias
 
 - Nueva pack.html (misma estructura que upsell/downsell) con los 3 libros, el pago de Whop dentro de la página y "No gracias" hacia gracias.html.

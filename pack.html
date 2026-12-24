@@ -25,11 +25,12 @@
 
 <main id="main">
 
+  <p class="aviso-compra">✓ Tu compra está confirmada.<span>Pero antes, no te pierdas esta oportunidad.</span></p>
+
   <!-- Hero del pack -->
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-text-top offer-text">
-        <p class="confirm-badge">✓ Tu compra está confirmada</p>
         <h1>En la fiesta, en la lonchera y cada día: que tú también tengas tu plato.</h1>
         <p class="offer-sub">El <span class="offer-highlight">Pack Mesa de Fiesta Sin Culpa™</span> son 3 libros: panes para celebrar, loncheras y snacks para cuando sales de casa, y bebidas sin azúcar para todos los días.</p>
       </div>
@@ -47,7 +48,7 @@
 
         <a href="#comprar-pack" class="btn btn-primary btn-large btn-bounce js-cta" data-cta="pack-hero">👍 Sí, quiero los 3 libros</a>
 
-        <p class="offer-decline"><a href="gracias.html">No gracias, continuar sin el pack</a></p>
+        <p class="offer-decline"><a href="pack-downsell.html">No gracias, continuar sin el pack</a></p>
       </div>
     </div>
   </section>
@@ -126,9 +127,9 @@
 
       <p style="margin-top:18px"><strong>$12 USD · Pago único.</strong> Escribe el <strong>mismo correo de tu compra</strong>, para que los 3 libros aparezcan en tu área de miembros.</p>
       <p id="pack-aviso" class="warn-badge" role="status" hidden>El pago del pack no se completó. Puedes intentarlo de nuevo aquí abajo.</p>
-      <div id="pack-pago" class="pack-pago"></div>
+      <div id="pack-pago" class="pack-pago" data-plan="plan_THoN92m7ZqJOE"></div>
       <p class="offer-decline"><a href="https://whop.com/checkout/plan_THoN92m7ZqJOE">¿No ves el formulario? Paga aquí</a></p>
-      <p class="offer-decline"><a href="gracias.html">No gracias, continuar sin el pack</a></p>
+      <p class="offer-decline"><a href="pack-downsell.html">No gracias, continuar sin el pack</a></p>
     </div>
   </section>
 
@@ -163,34 +164,8 @@
 </footer>
 
 <script src="js/offer.js"></script>
+<script src="js/pack.js"></script>
 <script>
-  (function () {
-    var params = new URLSearchParams(window.location.search);
-    var estado = params.get("status"); // lo agrega Whop al volver del banco
-
-    // El permiso de cobro que manda el checkout no debe llegar al píxel ni a Clarity.
-    params.delete("fy");
-    var resto = params.toString();
-    window.history.replaceState(null, "", window.location.pathname + (resto ? "?" + resto : ""));
-
-    if (estado === "succeeded") { window.location.replace("gracias.html"); return; }
-    if (estado) document.getElementById("pack-aviso").hidden = false;
-
-    // Pago de Whop dentro de la página (docs.whop.com/payments/checkout-embed).
-    var script = document.createElement("script");
-    script.src = "https://cdn.whop.com/elements/amber/elements.js";
-    script.setAttribute("data-whop-elements", "");
-    script.onload = function () {
-      var checkout = window.WhopElements({ locale: "es" }).checkout.create({
-        plan: "plan_THoN92m7ZqJOE",
-        returnUrl: window.location.origin + "/pack.html",
-        onComplete: function () { window.location.assign("gracias.html"); }
-      });
-      checkout.create("checkout").mount("#pack-pago");
-    };
-    document.body.appendChild(script);
-  })();
-
   initOfferPage({
     clarityId: "z6r5mlnddf",
     metaPixelId: "4039427159523335",
