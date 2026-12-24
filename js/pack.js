@@ -10,7 +10,18 @@
   var resto = params.toString();
   window.history.replaceState(null, "", window.location.pathname + (resto ? "?" + resto : ""));
 
-  if (estado === "succeeded") { window.location.replace("gracias.html"); return; }
+  // Se anota la compra del pack para que gracias.html se la avise a Meta.
+  // (Las compras del checkout principal las avisa el propio checkout.)
+  function anotarCompra() {
+    try {
+      sessionStorage.setItem("psc_compra_pack", JSON.stringify({
+        plan: caja.getAttribute("data-plan"),
+        valor: Number(caja.getAttribute("data-precio"))
+      }));
+    } catch (e) { /* sin sessionStorage no se avisa, pero la compra sigue igual */ }
+  }
+
+  if (estado === "succeeded") { anotarCompra(); window.location.replace("gracias.html"); return; }
   if (estado) document.getElementById("pack-aviso").hidden = false;
 
   // Pago incrustado de Whop (docs.whop.com/payments/checkout-embed).
@@ -21,7 +32,7 @@
     var checkout = window.WhopElements({ locale: "es" }).checkout.create({
       plan: caja.getAttribute("data-plan"),
       returnUrl: window.location.origin + window.location.pathname,
-      onComplete: function () { window.location.assign("gracias.html"); }
+      onComplete: function () { anotarCompra(); window.location.assign("gracias.html"); }
     });
     checkout.create("checkout").mount("#pack-pago");
   };

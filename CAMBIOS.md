@@ -5,6 +5,13 @@ hora, código, qué cambió, qué señal mirar, resultado a 24 y 48 horas.
 Para volver atrás: `git revert <commit>` del código correspondiente, o
 promover el despliegue anterior en Vercel.
 
+## 2026-12-23 — Aviso de compra del Pack a Meta
+
+- El Pack se paga fuera del checkout: js/pack.js anota la compra y js/gracias.js envía `Purchase` (USD 12 o 6) al píxel una sola vez.
+- No se cuenta si pagan por el enlace de respaldo "¿No ves el formulario? Paga aquí".
+- La compra principal la avisa el propio checkout (sección de píxeles: ID del píxel + token de Conversion API).
+- Señal: eventos `Purchase` en Events Manager después de la compra de prueba.
+
 ## 2026-12-23 — Downsell del Pack y aviso de compra confirmada
 
 - Nueva pack-downsell.html: el mismo Pack a $6 (plan_RuqE40GBTPi7k). Se llega con "No gracias" desde pack.html.
