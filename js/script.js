@@ -3,9 +3,10 @@
    Ver LEEME.md para instrucciones de cada campo.
    ====================================================================== */
 const CONFIG = {
-  // Medición (reutilizados de la página actual en vivo — ya miden igual)
+  // Medición. El píxel de la página principal es "Alimentos pixel"; las páginas
+  // de complementos, Pack y gracias siguen con el anterior (4039427159523335).
   CLARITY_ID: "z6r5mlnddf",
-  META_PIXEL_ID: "4039427159523335",
+  META_PIXEL_ID: "1206398472243811",
 
   // Checkout de Whop (checkout builder). Los complementos se eligen allá.
   CHECKOUT_URL: "https://checkoutbuilder.app/c/chk_p94vdi3",

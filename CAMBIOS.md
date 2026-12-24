@@ -5,6 +5,13 @@ hora, código, qué cambió, qué señal mirar, resultado a 24 y 48 horas.
 Para volver atrás: `git revert <commit>` del código correspondiente, o
 promover el despliegue anterior en Vercel.
 
+## 2026-12-23 — Píxel nuevo en la página principal
+
+- index.html (js/script.js) usa el píxel 1206398472243811 ("Alimentos pixel") en lugar de 4039427159523335.
+- upsell, downsell, pack, pack-downsell y gracias siguen con el anterior.
+- El checkout (checkoutbuilder) debe llevar este mismo píxel y su token para que las compras lleguen a él.
+- Señal: PageView, ViewContent e InitiateCheckout en el píxel nuevo.
+
 ## 2026-12-23 — Aviso de compra del Pack a Meta
 
 - El Pack se paga fuera del checkout: js/pack.js anota la compra y js/gracias.js envía `Purchase` (USD 12 o 6) al píxel una sola vez.
