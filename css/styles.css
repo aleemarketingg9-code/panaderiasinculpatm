@@ -1231,3 +1231,11 @@ body.checkout-modal-open { overflow: hidden; }
 .offer-text [hidden], .offer-wrap [hidden] { display: none !important; }
 #wc-1click[aria-disabled="true"] { opacity: 0.6; pointer-events: none; }
 #wc-1click-estado { margin: 12px 0; font-weight: 700; text-align: center; }
+
+/* Página del Pack (pack.html): fotos de cada libro y pago incrustado */
+.pack-portadas { width: 100%; max-width: 520px; height: auto; }
+.pack-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+.pack-fotos figure { margin: 0; }
+.pack-fotos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-md); }
+.pack-fotos figcaption { font-size: 0.82rem; text-align: center; margin-top: 6px; color: var(--color-ink-soft); }
+.pack-pago { min-height: 120px; margin: 20px 0 12px; }

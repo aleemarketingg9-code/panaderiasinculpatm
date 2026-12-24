@@ -5,6 +5,12 @@ hora, código, qué cambió, qué señal mirar, resultado a 24 y 48 horas.
 Para volver atrás: `git revert <commit>` del código correspondiente, o
 promover el despliegue anterior en Vercel.
 
+## 2026-12-23 — El Pack pasa a su propia página, antes de la de gracias
+
+- Nueva pack.html (misma estructura que upsell/downsell) con los 3 libros, el pago de Whop dentro de la página y "No gracias" hacia gracias.html.
+- gracias.html vuelve a ser solo la confirmación. "Continuar" en upsell y downsell lleva a pack.html.
+- Falta en Checkouts: cambiar "Página de gracias" a .../pack.html (para quienes rechazan el downsell).
+
 ## 2026-12-23 — Oferta del Pack Mesa de Fiesta en la página de gracias
 
 - Debajo de la confirmación: oferta de los 3 libros (45 recetas) por 12 USD, con fotos sacadas de los libros.
