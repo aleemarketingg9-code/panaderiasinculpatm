@@ -174,14 +174,21 @@ async function setupTestimonials() {
 
     const grid = document.getElementById("testimonialGrid");
     grid.innerHTML = items
-      .map(
-        (t) => `
-      <li class="testimonial-card">
+      .map((t, i) => {
+        // El primero va grande. La frase "destacado" se marca como con resaltador.
+        const texto = t.destacado ? t.texto.replace(t.destacado, `<mark>${t.destacado}</mark>`) : t.texto;
+        const nombre = t.nombre || t.via || "";
+        const detalle = [t.nombre ? t.via : "", t.ciudad].filter(Boolean).join(" · ");
+        return `
+      <li class="testimonial-card${i === 0 ? " testimonial-card--featured" : ""}">
         ${t.foto ? `<img src="${t.foto}" alt="" loading="lazy">` : ""}
-        <p>"${t.texto}"</p>
-        <p class="testimonial-name">${t.nombre}${t.ciudad ? " — " + t.ciudad : ""}</p>
-      </li>`
-      )
+        <blockquote><p>${texto}</p></blockquote>
+        <div class="testimonial-who">
+          <span class="testimonial-avatar" aria-hidden="true">${t.nombre ? t.nombre.charAt(0) : "💬"}</span>
+          <span><strong>${nombre}</strong>${detalle ? `<small>${detalle}</small>` : ""}</span>
+        </div>
+      </li>`;
+      })
       .join("");
     document.getElementById("testimonios").hidden = false;
   } catch (e) {

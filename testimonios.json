@@ -1,1 +1,56 @@
-[]
+[
+  {
+    "nombre": "Isa",
+    "via": "Por WhatsApp",
+    "texto": "…revisé y está excelente, todo el material es genial. Mi esposo está muy emocionado para que le prepare sus recetas",
+    "destacado": "todo el material es genial"
+  },
+  {
+    "nombre": "",
+    "via": "Mensaje por WhatsApp",
+    "texto": "Leo que todos los ingredientes son fáciles de conseguir, eso me gusta. La presentación del material es impecable y está explicado en forma sencilla.",
+    "destacado": "La presentación del material es impecable"
+  },
+  {
+    "nombre": "M.",
+    "via": "Por Whop",
+    "texto": "…gracias mil gracias, ya puedo por fin imprimir tan valiosa informacion… muchas gracias de nuevo por Regalarme los Bonos eres muy Especial",
+    "destacado": "tan valiosa informacion"
+  },
+  {
+    "nombre": "Angela",
+    "via": "Por WhatsApp",
+    "texto": "…lo poco que he leído me ha encantado 🙌🏻",
+    "destacado": "me ha encantado"
+  },
+  {
+    "nombre": "A. R. A.",
+    "via": "Por WhatsApp",
+    "texto": "…ya los abrí, me encantaron… se que les voy a sacar mucho provecho y utilidad",
+    "destacado": "me encantaron"
+  },
+  {
+    "nombre": "Marce",
+    "via": "Por WhatsApp",
+    "texto": "Lindo trabajo empezaré esta semana a preparar y comer pan sin culpa 🤗",
+    "destacado": "comer pan sin culpa"
+  },
+  {
+    "nombre": "Hoover",
+    "via": "Por WhatsApp",
+    "texto": "Esta muy bueno hasta donde he podido leer, me parece claro y al detalle...",
+    "destacado": "Esta muy bueno"
+  },
+  {
+    "nombre": "Rosalba",
+    "via": "Por WhatsApp",
+    "texto": "Mil gracias por gran regalo para nuestro bienestar.",
+    "destacado": "gran regalo para nuestro bienestar"
+  },
+  {
+    "nombre": "Leonardo",
+    "via": "Por WhatsApp",
+    "texto": "…te felicito por esta labor tan hermosa y muy valiosa",
+    "destacado": "labor tan hermosa y muy valiosa"
+  }
+]
