@@ -75,10 +75,6 @@ function loadClarity(clarityId) {
   /* eslint-enable */
 }
 
-function trackInitiateCheckout(source) {
-  if (window.fbq) window.fbq("track", "InitiateCheckout", { content_name: source });
-}
-
 /* ====================== Precio / oferta ====================== */
 function renderPrice() {
   const now = new Date();
@@ -231,14 +227,6 @@ function setupViewContentTracking() {
   io.observe(buySection);
 }
 
-/* ====================== CTA clicks ====================== */
-function setupCtaTracking() {
-  // Bajar a la oferta no cuenta como "inició el pago".
-  document.querySelectorAll('.js-cta:not([href^="#"])').forEach((el) => {
-    el.addEventListener("click", () => trackInitiateCheckout(el.dataset.cta || "cta"));
-  });
-}
-
 /* ====================== Init ====================== */
 document.addEventListener("DOMContentLoaded", () => {
   getOriginParam();
@@ -251,6 +239,6 @@ document.addEventListener("DOMContentLoaded", () => {
   setupTestimonials();
   setupStickyBar();
   setupViewContentTracking();
-  setupCtaTracking();
+  // InitiateCheckout no se avisa aquí: ya lo envía el checkout al abrirse.
   setupCarousel();
 });

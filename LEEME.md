@@ -49,7 +49,7 @@ Confirmar que ya está completo y entregable en Whop antes de publicar la págin
 
 ## 3. Decisiones técnicas que tomé (documentadas, como pide el brief)
 
-- **Medición:** reutilicé el Microsoft Clarity (`wn4dy34791`) y el Pixel de Meta (`4039427159523335`) que ya estaban activos en la página actual — así no se pierde el histórico. Eventos: `PageView` al cargar, `ViewContent` al llegar a la sección de pago, `InitiateCheckout` al tocar cualquier botón de compra.
+- **Medición:** reutilicé el Microsoft Clarity (`wn4dy34791`) y el Pixel de Meta (`4039427159523335`) que ya estaban activos en la página actual — así no se pierde el histórico. Eventos: `PageView` al cargar, `ViewContent` al llegar a la sección de pago. `InitiateCheckout` lo envía el checkout al abrirse, no esta página. (Desde el 2026-12-23 la principal usa el píxel `1206398472243811`; ver CAMBIOS.md.)
 - **Checkout embebido vs. ventana emergente:** usé el embed oficial de Whop (inline en la página) en vez de un popup, porque es más confiable dentro de navegadores internos como el de Instagram (sin bloqueo de ventanas emergentes).
 - **Imágenes excluidas a propósito:** no usé `T1–T6` (como pide el brief), ni `P1–P6` (son retratos tipo testimonio, no fotos de producto/proceso), ni los `magnific_*`/`pan landing` (no aportaban a ninguna sección del brief).
 - **Accesibilidad:** los acordeones (módulos y FAQ) usan `<details>/<summary>` nativo de HTML — funcionan con teclado y lector de pantalla sin JavaScript adicional. El carrusel tiene botones prev/next y responde a las flechas del teclado, además de deslizarse con el dedo en celular.

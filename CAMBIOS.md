@@ -5,6 +5,11 @@ hora, código, qué cambió, qué señal mirar, resultado a 24 y 48 horas.
 Para volver atrás: `git revert <commit>` del código correspondiente, o
 promover el despliegue anterior en Vercel.
 
+## 2026-12-23 — Inicio de pago sin contar doble
+
+- La principal ya no envía `InitiateCheckout`: lo envía el checkout al abrirse (antes llegaban dos por persona).
+- Señal: en el píxel nuevo, InitiateCheckout cercano al número de visitas al checkout.
+
 ## 2026-12-23 — El aviso de compra del Pack va al píxel nuevo
 
 - js/gracias.js envía `Purchase` (USD 12 o 6) a 1206398472243811.
