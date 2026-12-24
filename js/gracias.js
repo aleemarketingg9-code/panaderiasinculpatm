@@ -8,7 +8,7 @@
   } catch (e) { return; }
   if (!compra || !compra.valor) return;
 
-  loadMetaPixel("4039427159523335");
+  loadMetaPixel("1206398472243811"); // el mismo píxel de la página principal
   window.fbq("track", "Purchase", {
     value: compra.valor,
     currency: "USD",

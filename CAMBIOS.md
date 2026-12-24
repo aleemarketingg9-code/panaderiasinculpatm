@@ -5,6 +5,10 @@ hora, código, qué cambió, qué señal mirar, resultado a 24 y 48 horas.
 Para volver atrás: `git revert <commit>` del código correspondiente, o
 promover el despliegue anterior en Vercel.
 
+## 2026-12-23 — El aviso de compra del Pack va al píxel nuevo
+
+- js/gracias.js envía `Purchase` (USD 12 o 6) a 1206398472243811.
+
 ## 2026-12-23 — Píxel nuevo en la página principal
 
 - index.html (js/script.js) usa el píxel 1206398472243811 ("Alimentos pixel") en lugar de 4039427159523335.

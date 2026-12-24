@@ -3,8 +3,9 @@
    Ver LEEME.md para instrucciones de cada campo.
    ====================================================================== */
 const CONFIG = {
-  // Medición. El píxel de la página principal es "Alimentos pixel"; las páginas
-  // de complementos, Pack y gracias siguen con el anterior (4039427159523335).
+  // Medición. Este píxel lo usan la página principal y el aviso de compra del
+  // Pack (js/gracias.js). upsell, downsell, pack y pack-downsell siguen con
+  // 4039427159523335.
   CLARITY_ID: "z6r5mlnddf",
   META_PIXEL_ID: "1206398472243811",
 
