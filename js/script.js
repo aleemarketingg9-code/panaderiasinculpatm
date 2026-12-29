@@ -6,7 +6,7 @@ const CONFIG = {
   // Medición. Este píxel lo usan la página principal y el aviso de compra del
   // Pack (js/gracias.js). upsell, downsell, pack y pack-downsell siguen con
   // 4039427159523335.
-  CLARITY_ID: "z6r5mlnddf",
+  CLARITY_ID: "100fibppffc",
   META_PIXEL_ID: "1206398472243811",
 
   // Checkout de Whop (checkout builder). Los complementos se eligen allá.
