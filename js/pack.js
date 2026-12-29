@@ -35,6 +35,17 @@
       onComplete: function () { anotarCompra(); window.location.assign("gracias.html"); }
     });
     checkout.create("checkout").mount("#pack-pago");
+
+    // El aviso de "cargando" se quita cuando el formulario ya se ve.
+    var cargando = document.getElementById("pack-cargando");
+    var vueltas = 0;
+    var reloj = setInterval(function () {
+      var marco = caja.querySelector("iframe");
+      if ((marco && caja.offsetHeight > 300) || ++vueltas > 60) {
+        cargando.hidden = true;
+        clearInterval(reloj);
+      }
+    }, 300);
   };
   document.body.appendChild(script);
 })();

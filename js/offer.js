@@ -110,13 +110,18 @@ function setupOneClick(oferta) {
       cobrando = true;
       const largo = boton.href;
       boton.setAttribute("aria-disabled", "true");
-      boton.textContent = "Procesando…";
+      boton.textContent = "Procesando tu pago…";
+      decir("Tarda unos segundos. No cierres ni recargues esta página.");
+      document.querySelectorAll(".offer-decline").forEach((p) => { p.hidden = true; });
       post("/api/upsell/charge", { grant: permiso, offer: oferta })
         .then((d) => {
           if (d.charged) {
-            terminar(d.pending
-              ? "Tu pago se está procesando. Te avisamos por correo."
-              : "¡Listo! Ya lo tienes.");
+            if (d.pending) {
+              terminar("Tu pago se está procesando. Te avisamos por correo.");
+              return;
+            }
+            terminar("¡Listo! Ya lo tienes. Te llevamos al siguiente paso…");
+            if (seguir) setTimeout(() => window.location.assign(seguir.href), 1800);
             return;
           }
           // Sin tarjeta guardada (PSE, Nequi…) o rechazo: checkout normal.
