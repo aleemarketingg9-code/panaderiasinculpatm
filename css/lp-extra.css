@@ -211,6 +211,7 @@ html:not(.js) .fade-in { opacity: 1; transform: none; }
 .lp-burbuja:nth-child(3n + 1) figcaption { color: #2563a8; }
 .lp-burbuja blockquote { margin: 3px 0 0; color: #111b21; font-size: 16px; line-height: 1.45; }
 .lp-burbuja mark, .lp-captura mark { padding: 0 2px; background: #ffe2a8; color: inherit; }
-.lp-captura { max-width: 92%; margin: 0; }
+.lp-captura { align-self: stretch; margin: 0 -8px; }
 .lp-captura figcaption { margin: 0 0 6px 8px; color: #54656f; font-weight: 700; font-size: 12.5px; }
-.lp-captura img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 2px 8px #00000030; }
+.lp-captura img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 2px 8px #00000030; }
+.lp-captura p { margin: 10px 8px 0; color: #111b21; font-family: var(--font-serif); font-size: 18px; line-height: 1.4; }

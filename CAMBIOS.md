@@ -5,6 +5,17 @@ hora, código, qué cambió, qué señal mirar, resultado a 24 y 48 horas.
 Para volver atrás: `git revert <commit>` del código correspondiente, o
 promover el despliegue anterior en Vercel.
 
+## 2026-12-29 — Principal nueva: clon de la de Lovable (publicada)
+
+- index.html es la página de Lovable (css/lp.css, css/lp-extra.css, js/lp.js, images/lp/) con pago en checkoutbuilder a $15 y la medición de js/script.js.
+- Agregado: subtítulo "200 recetas" y bloque "Las recetas por nombre" (nombres sacados del recetario).
+- Quitado: testimonios y cifras sin respaldo, cuenta regresiva y urgencia. Corregidas las frases sobre índice glucémico, glucosa y tiempos.
+- Segunda ronda: "más de 1.000 personas" (dato de la dueña), módulos en acordeón como en /original/, sección "Las recetas por dentro" (páginas del libro y 6 fotos; los nombres quedan plegados) y testimonios en forma de chat con una captura real.
+- La vista previa /nueva/ se borró al publicar. Captura de Whop con el nombre de usuario borroso.
+- Falta: número de la calificación.
+- La página anterior queda idéntica en /original2/. Para volver: copiar original2/index.html sobre index.html.
+- Señal: en Clarity, tiempo en la página y cuánto bajan; en Meta, de clic a "Iniciar pago".
+
 ## 2026-12-23 — Inicio de pago sin contar doble
 
 - La principal ya no envía `InitiateCheckout`: lo envía el checkout al abrirse (antes llegaban dos por persona).
