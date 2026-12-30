@@ -20,13 +20,6 @@ document.addEventListener("DOMContentLoaded", () => {
     bloques.forEach((b) => b.classList.add("visible"));
   }
 
-  // El botón de arriba baja hasta la oferta.
-  document.querySelectorAll("[data-baja]").forEach((boton) =>
-    boton.addEventListener("click", () =>
-      document.getElementById("oferta-lanzamiento").scrollIntoView({ behavior: "smooth" })
-    )
-  );
-
   // Preguntas frecuentes.
   document.querySelectorAll("button[aria-expanded]").forEach((boton) =>
     boton.addEventListener("click", () => {

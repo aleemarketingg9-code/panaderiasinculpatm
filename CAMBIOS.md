@@ -5,6 +5,15 @@ hora, código, qué cambió, qué señal mirar, resultado a 24 y 48 horas.
 Para volver atrás: `git revert <commit>` del código correspondiente, o
 promover el despliegue anterior en Vercel.
 
+## 2026-12-29 — Testimonios, bonos y botones (publicada)
+
+- Las burbujas de chat se cambiaron por capturas de los 8 mensajes reales, tomadas del panel de Ares: solo el globo, sin nombre ni número, con la frase clave subrayada.
+- Tres van recortadas y rotuladas "fragmento" (la parte sobre el pago voluntario): mensaje sin nombre, A. R. A. y Leonardo.
+- Bonos: el mismo bloque de /original2/ (dos columnas en el celular), en vez de las tarjetas grandes.
+- El botón de arriba ya no baja a la oferta: todos los botones de compra van directo al pago.
+- Oferta: "Pago único · Sin suscripciones · Acceso de por vida".
+- Señal: en Clarity, cuánto bajan después de esa sección. En Meta, "Ver contenido" puede bajar: quien paga desde arriba ya no pasa por la oferta.
+
 ## 2026-12-29 — Principal nueva: clon de la de Lovable (publicada)
 
 - index.html es la página de Lovable (css/lp.css, css/lp-extra.css, js/lp.js, images/lp/) con pago en checkoutbuilder a $15 y la medición de js/script.js.
