@@ -5,6 +5,12 @@ hora, código, qué cambió, qué señal mirar, resultado a 24 y 48 horas.
 Para volver atrás: `git revert <commit>` del código correspondiente, o
 promover el despliegue anterior en Vercel.
 
+## 2026-12-29 — Más de 180 recetas, Términos y Privacidad (publicada)
+
+- "200 recetas" pasa a "más de 180" (descripción de la página y subtítulo); el desplegable dice "Ver los nombres de las recetas".
+- Páginas nuevas `terminos.html` y `privacidad.html` (estilo en `css/legal.css`), enlazadas desde el pie. En `js/script.js` solo cambiaron esas dos direcciones; la medición no se tocó.
+- Fuera de esta carpeta, sin publicar: recetario corregido en `X1 pro max/PDFs_corregidos/` (lo sube ella) y reintento de inicio de sesión en el área de miembros (sin desplegar).
+
 ## 2026-12-29 — Testimonios, bonos y botones (publicada)
 
 - Las burbujas de chat se cambiaron por capturas de los 8 mensajes reales, tomadas del panel de Ares: solo el globo, sin nombre ni número, con la frase clave subrayada.
